@@ -30,11 +30,11 @@ export class IdentityClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getUser({
         client: this.client,
         throwOnError: true,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }

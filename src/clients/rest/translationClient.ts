@@ -32,12 +32,12 @@ export class TranslationClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       translate({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }

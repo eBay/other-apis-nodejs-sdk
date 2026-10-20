@@ -14,7 +14,7 @@
 
 export { OtherApisClient } from "./otherApisClient.js";
 export type { OtherApisConfiguration } from "./configuration/index.js";
-export { TokenContext, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   IdentityClient,
