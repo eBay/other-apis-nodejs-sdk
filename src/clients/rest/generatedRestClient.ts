@@ -16,7 +16,6 @@ import { createClient, createConfig, type Client } from "@hey-api/client-fetch";
 import type { OtherApisConfiguration } from "../../configuration/otherApisConfiguration.js";
 import { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
-import { TokenContext } from "../../configuration/tokenContext.js";
 import { OtherApisException } from "../../exceptions/otherApisException.js";
 
 function errorStatusCode(error: unknown): number | undefined {
@@ -41,8 +40,8 @@ function errorStatusCode(error: unknown): number | undefined {
 /**
  * Shared plumbing for the typed REST wrappers. The wrappers delegate to the generated
  * hey-api functions, which perform the HTTP. This base supplies the per-API client bound
- * to the right base URL, header composition, per-call TokenContext scoping, and
- * translation of transport errors into OtherApisException.
+ * to the right base URL, header composition, and translation of transport errors into
+ * OtherApisException.
  */
 export abstract class GeneratedRestClient {
   protected readonly client: Client;
@@ -57,10 +56,10 @@ export abstract class GeneratedRestClient {
 
   /**
    * Config defaults, then per-call overrides, then bearer auth. Authorization is applied
-   * last so request options cannot override it. Evaluated inside `run` so the per-call
-   * token is in scope.
+   * last so request options cannot override it. The per-call token is an argument; an
+   * empty explicit token does not fall through to the configured token.
    */
-  protected headers(requestOptions?: RequestOptions): Record<string, string> {
+  protected headers(accessToken?: string, requestOptions?: RequestOptions): Record<string, string> {
     const headers: Record<string, string> = {};
     const defaultOptions = this.config.defaultRequestOptions ?? new RequestOptions();
     for (const [name, value] of defaultOptions.getHeaders()) {
@@ -71,34 +70,27 @@ export abstract class GeneratedRestClient {
         headers[name] = value;
       }
     }
-    headers["Authorization"] = `Bearer ${this.auth.getAuthorizationToken()}`;
+    headers["Authorization"] = `Bearer ${this.auth.getAuthorizationToken(accessToken)}`;
     return headers;
   }
 
-  /** Scopes the per-call token, unwraps `{ data }`, and maps transport errors. */
-  protected async run<T>(
-    accessToken: string | undefined,
-    op: () => Promise<{ data?: T }>
-  ): Promise<T> {
-    const exec = async (): Promise<T> => {
-      try {
-        const result = await op();
-        return result.data as T;
-      } catch (error) {
-        const message =
-          error instanceof Error
-            ? error.message
-            : typeof error === "string"
-              ? error
-              : JSON.stringify(error);
-        throw new OtherApisException(
-          message,
-          error instanceof Error ? error : undefined,
-          errorStatusCode(error)
-        );
-      }
-    };
-    if (accessToken === undefined) return exec();
-    return TokenContext.runWith(accessToken, exec);
+  /** Unwraps `{ data }` and maps transport errors. The per-call token is an argument, not ambient state. */
+  protected async run<T>(op: () => Promise<{ data?: T }>): Promise<T> {
+    try {
+      const result = await op();
+      return result.data as T;
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : typeof error === "string"
+            ? error
+            : "Unknown error";
+      throw new OtherApisException(
+        message,
+        error instanceof Error ? error : undefined,
+        errorStatusCode(error)
+      );
+    }
   }
 }

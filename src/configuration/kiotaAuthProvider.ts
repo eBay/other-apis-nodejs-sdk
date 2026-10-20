@@ -12,20 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { DEFAULT_ALLOWED_HOSTS } from "./allowedHosts.js";
 import type { OtherApisConfiguration } from "./otherApisConfiguration.js";
-import { TokenContext } from "./tokenContext.js";
-
-const ALLOWED_HOSTS = ["api.ebay.com", "api.sandbox.ebay.com", "apim.ebay.com", "apim.sandbox.ebay.com", "apiz.ebay.com", "apiz.sandbox.ebay.com", "graphqlapi.sandbox.ebay.com"];
 
 /**
- * Bridges TokenContext and config.accessToken into a bearer-token provider.
- * The per-call token from TokenContext wins; config.accessToken is the fallback.
+ * Resolves the bearer token for a call.
+ * An explicit per-call token wins. Otherwise the configured token is used.
+ * An empty explicit token does not fall through to the configured token.
  */
 export class KiotaAuthProvider {
   constructor(private readonly config: OtherApisConfiguration) {}
 
-  getAuthorizationToken(): string {
-    const token = TokenContext.get() ?? this.config.accessToken;
+  getAuthorizationToken(accessToken?: string): string {
+    const token = accessToken !== undefined ? accessToken : this.config.accessToken;
     if (!token) {
       throw new Error(
         "No access token. Pass accessToken per-call or set OtherApisConfiguration.accessToken."
@@ -35,6 +34,6 @@ export class KiotaAuthProvider {
   }
 
   getAllowedHosts(): Set<string> {
-    return new Set<string>([...ALLOWED_HOSTS, ...(this.config.allowedHosts ?? [])]);
+    return new Set<string>([...DEFAULT_ALLOWED_HOSTS, ...(this.config.allowedHosts ?? [])]);
   }
 }

@@ -16,6 +16,10 @@
  * Per-call request options for custom headers. Headers set here override the
  * defaultRequestOptions carried on OtherApisConfiguration.
  */
+function hasHeaderControlChar(value: string): boolean {
+  return value.includes("\r") || value.includes("\n") || value.includes("\u0000");
+}
+
 export class RequestOptions {
   private readonly _headers: Map<string, string> = new Map();
 
@@ -24,6 +28,15 @@ export class RequestOptions {
   }
 
   addHeader(name: string, value: string): void {
+    if (typeof name !== "string" || typeof value !== "string") {
+      throw new Error("Header name and value must be strings");
+    }
+    if (hasHeaderControlChar(name) || hasHeaderControlChar(value)) {
+      throw new Error("Header name and value must not contain CR, LF, or null");
+    }
+    if (name.toLowerCase() === "authorization") {
+      throw new Error("Authorization header cannot be overridden");
+    }
     this._headers.set(name, value);
   }
 
