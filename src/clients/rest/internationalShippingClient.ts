@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OtherApisConfiguration } from "../../configuration/otherApisConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/international-shipping/client/index.js";
+import {
   getActualCosts,
   getAddressPreferences,
   createAddressPreference,
@@ -74,9 +79,10 @@ import {
 } from "../../generated/international-shipping/index.js";
 
 /** Typed international-shipping REST wrapper. One method per operationId over the generated hey-api client. */
-export class InternationalShippingClient extends GeneratedRestClient {
+export class InternationalShippingClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OtherApisConfiguration, auth: KiotaAuthProvider) {
-    super(config.internationalShippingBaseUrl ?? "https://api.ebay.com/sell/edelivery_international_shipping/v1", auth, config);
+    const baseUrl = config.internationalShippingBaseUrl ?? "https://api.ebay.com/sell/edelivery_international_shipping/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getActualCosts(

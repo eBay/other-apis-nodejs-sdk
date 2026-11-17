@@ -85,39 +85,40 @@ for (const fileName of readdirSync(sourceDir)) {
 
 echo "Generating identity API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/identity.json -o src/generated/identity -c @hey-api/client-fetch
 
 echo "Generating international-shipping API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/international-shipping.json -o src/generated/international-shipping -c @hey-api/client-fetch
 
 echo "Generating translation API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/translation.json -o src/generated/translation -c @hey-api/client-fetch
 
 echo "Generating vero-api-v2 API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/vero-api-v2.json -o src/generated/vero-api-v2 -c @hey-api/client-fetch
 
 echo "Generating vero API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/vero.json -o src/generated/vero -c @hey-api/client-fetch
 
 echo "Adding .js extensions to generated relative imports..."
 # hey-api and graphql-codegen emit extensionless relative specifiers, which NodeNext rejects.
+# A specifier naming a directory, such as hey-api's bundled ./client, resolves to its index.
 node --input-type=module -e '
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
@@ -126,7 +127,11 @@ const walk = (dir) =>
 const pattern = /(from\s+["\x27])(\.{1,2}\/[^"\x27]*?)(?<!\.js)(["\x27])/g;
 for (const file of walk("src/generated").filter((name) => name.endsWith(".ts"))) {
   const before = readFileSync(file, "utf8");
-  const after = before.replace(pattern, "$1$2.js$3");
+  const after = before.replace(pattern, (_, open, specifier, close) => {
+    const target = join(dirname(file), specifier);
+    const isDirectory = existsSync(target) && statSync(target).isDirectory();
+    return open + specifier + (isDirectory ? "/index.js" : ".js") + close;
+  });
   if (after !== before) writeFileSync(file, after);
 }
 '

@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { createClient, createConfig, type Client } from "@hey-api/client-fetch";
 import type { OtherApisConfiguration } from "../../configuration/otherApisConfiguration.js";
 import { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
@@ -39,20 +38,16 @@ function errorStatusCode(error: unknown): number | undefined {
 
 /**
  * Shared plumbing for the typed REST wrappers. The wrappers delegate to the generated
- * hey-api functions, which perform the HTTP. This base supplies the per-API client bound
- * to the right base URL, header composition, and translation of transport errors into
- * OtherApisException.
+ * hey-api functions, which perform the HTTP. Each wrapper passes the client generated for
+ * its API, bound to the right base URL; this base supplies header composition and
+ * translation of transport errors into OtherApisException.
  */
-export abstract class GeneratedRestClient {
-  protected readonly client: Client;
-
+export abstract class GeneratedRestClient<TClient> {
   constructor(
-    baseUrl: string,
+    protected readonly client: TClient,
     private readonly auth: KiotaAuthProvider,
     private readonly config: OtherApisConfiguration
-  ) {
-    this.client = createClient(createConfig({ baseUrl }));
-  }
+  ) {}
 
   /**
    * Config defaults, then per-call overrides, then bearer auth. Authorization is applied

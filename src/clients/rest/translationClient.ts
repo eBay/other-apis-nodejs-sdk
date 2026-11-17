@@ -17,14 +17,20 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OtherApisConfiguration } from "../../configuration/otherApisConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/translation/client/index.js";
+import {
   translate,
   type TranslateData,
 } from "../../generated/translation/index.js";
 
 /** Typed translation REST wrapper. One method per operationId over the generated hey-api client. */
-export class TranslationClient extends GeneratedRestClient {
+export class TranslationClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OtherApisConfiguration, auth: KiotaAuthProvider) {
-    super(config.translationBaseUrl ?? "https://api.ebay.com/commerce/translation/v1_beta", auth, config);
+    const baseUrl = config.translationBaseUrl ?? "https://api.ebay.com/commerce/translation/v1_beta";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async translate(

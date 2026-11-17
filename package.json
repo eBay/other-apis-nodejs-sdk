@@ -1,6 +1,6 @@
 {
   "name": "@ebay/other-apis-nodejs-sdk",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "eBay Other APIs SDK for Node.js/TypeScript",
   "type": "module",
   "main": "./dist/index.js",
@@ -25,7 +25,6 @@
     "test": "node --test dist/__tests__/*.test.js"
   },
   "dependencies": {
-    "@hey-api/client-fetch": "^0.13.1",
     "graphql": "^16.9.0",
     "graphql-request": "^7.4.0",
     "graphql-tag": "^2.12.7"
@@ -35,10 +34,10 @@
     "@graphql-codegen/typescript": "^6.1.0",
     "@graphql-codegen/typescript-graphql-request": "^7.1.0",
     "@graphql-codegen/typescript-operations": "^6.1.6",
-    "@hey-api/openapi-ts": "^0.70.0",
+    "@hey-api/openapi-ts": "^0.99.0",
     "@types/node": "^20.14.0",
     "oxlint": "^0.16.0",
-    "typescript": "^5.5.0"
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=18.0.0"

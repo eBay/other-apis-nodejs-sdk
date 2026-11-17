@@ -16,8 +16,6 @@
 export const DEFAULT_ALLOWED_HOSTS = [
   "api.ebay.com",
   "api.sandbox.ebay.com",
-  "apim.ebay.com",
-  "apim.sandbox.ebay.com",
   "apiz.ebay.com",
   "apiz.sandbox.ebay.com",
 ];

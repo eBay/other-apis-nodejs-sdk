@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OtherApisConfiguration } from "../../configuration/otherApisConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/vero-api-v2/client/index.js";
+import {
   getVeroReasonCode,
   getVeroReasonCodes,
   reportVeroViolations,
@@ -30,9 +35,10 @@ import {
 } from "../../generated/vero-api-v2/index.js";
 
 /** Typed vero-api-v2 REST wrapper. One method per operationId over the generated hey-api client. */
-export class VeroApiV2Client extends GeneratedRestClient {
+export class VeroApiV2Client extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OtherApisConfiguration, auth: KiotaAuthProvider) {
-    super(config.veroApiV2BaseUrl ?? "https://api.ebay.com/commerce/vero/v2", auth, config);
+    const baseUrl = config.veroApiV2BaseUrl ?? "https://api.ebay.com/commerce/vero/v2";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getVeroReasonCode(

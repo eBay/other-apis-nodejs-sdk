@@ -17,13 +17,19 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OtherApisConfiguration } from "../../configuration/otherApisConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/identity/client/index.js";
+import {
   getUser,
 } from "../../generated/identity/index.js";
 
 /** Typed identity REST wrapper. One method per operationId over the generated hey-api client. */
-export class IdentityClient extends GeneratedRestClient {
+export class IdentityClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OtherApisConfiguration, auth: KiotaAuthProvider) {
-    super(config.identityBaseUrl ?? "https://apiz.ebay.com/commerce/identity/v1", auth, config);
+    const baseUrl = config.identityBaseUrl ?? "https://apiz.ebay.com/commerce/identity/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getUser(
