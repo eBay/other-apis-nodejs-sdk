@@ -17,4 +17,3 @@ export { IdentityClient } from "./identityClient.js";
 export { InternationalShippingClient } from "./internationalShippingClient.js";
 export { TranslationClient } from "./translationClient.js";
 export { VeroApiV2Client } from "./veroApiV2Client.js";
-export { VeroClient } from "./veroClient.js";

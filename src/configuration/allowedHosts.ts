@@ -19,3 +19,35 @@ export const DEFAULT_ALLOWED_HOSTS = [
   "apiz.ebay.com",
   "apiz.sandbox.ebay.com",
 ];
+
+/** Hosts that may use plain http, for example a local mock server. They must still be allowed hosts. */
+export const LOOPBACK_HOSTS: readonly string[] = Object.freeze(["127.0.0.1", "::1", "localhost"]);
+
+/** Lowercases `host` and removes IPv6 brackets. */
+function normalizeHost(host: string): string {
+  const lower = host.toLowerCase();
+  return lower.startsWith("[") && lower.endsWith("]") ? lower.slice(1, -1) : lower;
+}
+
+/**
+ * Throws unless `url` may receive the access token: its host must be in DEFAULT_ALLOWED_HOSTS or
+ * `allowedHosts`, and it must use https, or http on a host from LOOPBACK_HOSTS.
+ */
+export function assertTrustedUrl(url: string, allowedHosts: readonly string[] = []): void {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch (error) {
+    throw new Error(`Invalid URL format: ${url}`, { cause: error });
+  }
+  const host = normalizeHost(parsed.hostname);
+  if (parsed.protocol !== "https:" && !(parsed.protocol === "http:" && LOOPBACK_HOSTS.includes(host))) {
+    throw new Error(`URL must use https, or http on a loopback host: ${url}`);
+  }
+  const trusted = [...DEFAULT_ALLOWED_HOSTS, ...allowedHosts].map(normalizeHost);
+  if (!trusted.includes(host)) {
+    throw new Error(
+      `Host ${host} is not trusted; add it to allowedHosts to send the access token there: ${url}`
+    );
+  }
+}

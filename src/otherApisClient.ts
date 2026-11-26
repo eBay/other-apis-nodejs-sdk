@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { DEFAULT_ALLOWED_HOSTS } from "./configuration/allowedHosts.js";
-import { IdentityClient, InternationalShippingClient, TranslationClient, VeroApiV2Client, VeroClient } from "./clients/rest/index.js";
+import { assertTrustedUrl } from "./configuration/allowedHosts.js";
+import { IdentityClient, InternationalShippingClient, TranslationClient, VeroApiV2Client } from "./clients/rest/index.js";
 import { KiotaAuthProvider } from "./configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "./configuration/requestOptions.js";
 import type { OtherApisConfiguration } from "./configuration/otherApisConfiguration.js";
@@ -26,24 +26,7 @@ const DEFAULT_CONFIG: Required<OtherApisConfiguration> = {
   internationalShippingBaseUrl: "https://api.ebay.com/sell/edelivery_international_shipping/v1",
   translationBaseUrl: "https://api.ebay.com/commerce/translation/v1_beta",
   veroApiV2BaseUrl: "https://api.ebay.com/commerce/vero/v2",
-  veroBaseUrl: "https://api.ebay.com/commerce/vero/v1",
 };
-
-function validateUrl(url: string, allowedHosts: readonly string[]): void {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch (error) {
-    throw new Error(`Invalid URL format: ${url}`, { cause: error });
-  }
-  if (parsed.protocol !== "https:") {
-    throw new Error(`URL must use https: ${url}`);
-  }
-  const host = parsed.hostname;
-  if (!allowedHosts.includes(host)) {
-    throw new Error(`Invalid host: ${host}. Must be one of: ${allowedHosts.join(", ")}`);
-  }
-}
 
 /** Main facade for the Other APIs SDK. */
 export class OtherApisClient {
@@ -51,7 +34,6 @@ export class OtherApisClient {
   readonly internationalShipping: InternationalShippingClient;
   readonly translation: TranslationClient;
   readonly veroApiV2: VeroApiV2Client;
-  readonly vero: VeroClient;
 
   constructor(config?: OtherApisConfiguration) {
     const { accessToken: providedToken, ...configWithoutToken } = config ?? {};
@@ -77,17 +59,14 @@ export class OtherApisClient {
         return safe;
       },
     });
-    const allowedHosts = [...DEFAULT_ALLOWED_HOSTS, ...merged.allowedHosts];
-    validateUrl(merged.identityBaseUrl, allowedHosts);
-    validateUrl(merged.internationalShippingBaseUrl, allowedHosts);
-    validateUrl(merged.translationBaseUrl, allowedHosts);
-    validateUrl(merged.veroApiV2BaseUrl, allowedHosts);
-    validateUrl(merged.veroBaseUrl, allowedHosts);
+    assertTrustedUrl(merged.identityBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.internationalShippingBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.translationBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.veroApiV2BaseUrl, merged.allowedHosts);
     const auth = new KiotaAuthProvider(merged);
     this.identity = new IdentityClient(merged, auth);
     this.internationalShipping = new InternationalShippingClient(merged, auth);
     this.translation = new TranslationClient(merged, auth);
     this.veroApiV2 = new VeroApiV2Client(merged, auth);
-    this.vero = new VeroClient(merged, auth);
   }
 }

@@ -23,5 +23,4 @@ export type OtherApisConfiguration = {
   internationalShippingBaseUrl?: string;
   translationBaseUrl?: string;
   veroApiV2BaseUrl?: string;
-  veroBaseUrl?: string;
 };

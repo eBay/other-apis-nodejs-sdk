@@ -14,14 +14,13 @@
 
 export { OtherApisClient } from "./otherApisClient.js";
 export type { OtherApisConfiguration } from "./configuration/index.js";
-export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, LOOPBACK_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   IdentityClient,
   InternationalShippingClient,
   TranslationClient,
   VeroApiV2Client,
-  VeroClient,
 } from "./clients/rest/index.js";
 export {
   OtherApisException,

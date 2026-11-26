@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GeneratedRestClient } from "./generatedRestClient.js";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { OtherApisConfiguration } from "../../configuration/otherApisConfiguration.js";
@@ -29,7 +30,8 @@ import {
 export class IdentityClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: OtherApisConfiguration, auth: KiotaAuthProvider) {
     const baseUrl = config.identityBaseUrl ?? "https://apiz.ebay.com/commerce/identity/v1";
-    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
+    assertTrustedUrl(baseUrl, config.allowedHosts);
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config, baseUrl);
   }
 
   async getUser(

@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import type { OtherApisConfiguration } from "../../configuration/otherApisConfiguration.js";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
 import { OtherApisException } from "../../exceptions/otherApisException.js";
@@ -43,10 +44,15 @@ function errorStatusCode(error: unknown): number | undefined {
  * translation of transport errors into OtherApisException.
  */
 export abstract class GeneratedRestClient<TClient> {
+  /**
+   * When `baseUrl` is given, every request re-checks it against the current `allowedHosts`
+   * before attaching the token.
+   */
   constructor(
     protected readonly client: TClient,
     private readonly auth: KiotaAuthProvider,
-    private readonly config: OtherApisConfiguration
+    private readonly config: OtherApisConfiguration,
+    private readonly baseUrl?: string
   ) {}
 
   /**
@@ -64,6 +70,9 @@ export abstract class GeneratedRestClient<TClient> {
       for (const [name, value] of requestOptions.getHeaders()) {
         headers[name] = value;
       }
+    }
+    if (this.baseUrl !== undefined) {
+      assertTrustedUrl(this.baseUrl, this.config.allowedHosts);
     }
     headers["Authorization"] = `Bearer ${this.auth.getAuthorizationToken(accessToken)}`;
     return headers;
