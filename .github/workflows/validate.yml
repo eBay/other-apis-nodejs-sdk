@@ -12,9 +12,7 @@ concurrency:
 jobs:
   validate:
     name: validate
-    runs-on:
-      group: ubuntu-latest
-      labels: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
