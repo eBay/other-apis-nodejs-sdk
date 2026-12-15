@@ -32,15 +32,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/actual_costs": {
       "get": {
-        "tags": [
-          "actual_costs"
-        ],
+        "tags": ["actual_costs"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method is used to retrieve the actual weight and cost for one or more packages based on the provided input criteria.<br><br>Responses can be filtered by the <b>tracking_numbers</b> query parameter. If this parameter is used, actual costs for each package associated with the provided tracking numbers are returned.<br><br>Alternatively, responses can be filtered by the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters. If these parameters are used, the actual costs of all packages created within this date range are returned.<br><br>Only one filtering method can be used per call.",
         "operationId": "getActualCosts",
         "parameters": [
@@ -178,18 +174,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/address_preference": {
       "get": {
-        "tags": [
-          "address_preference"
-        ],
+        "tags": ["address_preference"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve information about all the ship-from and/or return addresses associated with a seller's eDIS account.",
         "operationId": "getAddressPreferences",
         "responses": {
@@ -254,16 +246,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       },
       "post": {
-        "tags": [
-          "address_preference"
-        ],
+        "tags": ["address_preference"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to create an address on your eDIS account.<br><br>The following types of addresses can be created through this method:<ul><li><code>SHIP_FROM_ADDRESS</code></li><li><code>RETURN_ADDRESS</code></li></ul>The address information for the address, including location details, contact information, and address type, must be provided in the <b>shipFromAddress</b> container. If the call is successful, the <b>addressId</b> for the newly created address will be returned. This identifier can then be used when creating a package to specify the address to use for the shipment.",
         "operationId": "createAddressPreference",
         "requestBody": {
@@ -391,18 +379,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/agents": {
       "get": {
-        "tags": [
-          "agents"
-        ],
+        "tags": ["agents"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve information about the EU Authorized Representative (AR) agent(s) associated with a seller's eDIS account.<br><br>An EU AR agent acts as a liaison between non-EU manufacturers and European regulatory authorities to ensure compliance with EU regulations. This method returns contact information about each agent, as well as their eBay ID and the countries that they support.",
         "operationId": "getAgents",
         "parameters": [
@@ -500,18 +484,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/battery_qualifications": {
       "get": {
-        "tags": [
-          "battery_qualifications"
-        ],
+        "tags": ["battery_qualifications"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method is used to retrieve all battery qualifications associated with your eDIS account. This includes the type, electronic qualification ID and name, and expiration date for each battery.",
         "operationId": "getBatteryQualifications",
         "parameters": [
@@ -609,18 +589,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/bundle/{bundle_id}/cancel": {
       "post": {
-        "tags": [
-          "bundle"
-        ],
+        "tags": ["bundle"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method is used to cancel a bundle.<br><br>The <b>bundleId</b> value of the bundle to be canceled must be input as a path parameter in the request. <br><br><span class=\"tablenote\"><b>Note:</b> Bundles cannot be canceled if they are currently being processed.</span>",
         "operationId": "cancelBundle",
         "parameters": [
@@ -705,18 +681,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/bundle": {
       "post": {
-        "tags": [
-          "bundle"
-        ],
+        "tags": ["bundle"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method is used to create a bundle for multiple packages in an order.<br><br>To create a bundle, the consign address to be associated with the bundle and the tracking numbers of the packages to be used in the bundle must be specified in the request. <br><br>If the call is successful, the <b>bundleId</b> for the newly created bundle will be returned.<br><br><span class=\"tablenote\"><b>Note:</b> Sellers should keep track of the returned <b>bundleId</b>, as there is no programmatic way to retrieve this value at this time.</span>",
         "operationId": "createBundle",
         "requestBody": {
@@ -815,18 +787,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/bundle/{bundle_id}": {
       "get": {
-        "tags": [
-          "bundle"
-        ],
+        "tags": ["bundle"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method is used to retrieved information about a specific bundle based on the provided bundle ID value.<br><br>The <b>bundle_id</b> value of the bundle to be retrieved must be input as a path parameter in the request. If the call is successful, information about the bundle is returned, such as its associated consign preference ID and the tracking numbers of each package in the bundle.",
         "operationId": "getBundle",
         "parameters": [
@@ -918,18 +886,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/bundle/{bundle_id}/label": {
       "get": {
-        "tags": [
-          "bundle"
-        ],
+        "tags": ["bundle"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve the bundle label for a bundle of packages.<br><br>The bundle for which to retrieve a bundle label is specified through the <b>bundleId</b> path parameter.<br><br>Bundle labels will be returned as base64 string values which can be converted to PDF files.",
         "operationId": "getBundleLabel",
         "parameters": [
@@ -1021,18 +985,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/complaint": {
       "post": {
-        "tags": [
-          "complaint"
-        ],
+        "tags": ["complaint"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to create a complaint about a shipment order. Complaints can be filed if there is a pickup delay on an order or if an item has been lost in transit.<br><br>The complaint reason, complaint type, and the date the issue occurred must be specified in the request. If the complaint is being filed for a missing package, the affected <b>packageId</b> values must also be specified in the <b>affectedPackages</b> array.<br><br>If the call was successful, HTTP status code <b>201 Created</b> will be returned, and the complaint will be created.",
         "operationId": "createComplaint",
         "requestBody": {
@@ -1116,18 +1076,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/consign_preference": {
       "get": {
-        "tags": [
-          "consign_preference"
-        ],
+        "tags": ["consign_preference"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve information about all the pickup, drop-off, and/or forward deployment consign addresses associated with a seller's eDIS account.",
         "operationId": "getConsignPreferences",
         "responses": {
@@ -1192,16 +1148,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       },
       "post": {
-        "tags": [
-          "consign_preference"
-        ],
+        "tags": ["consign_preference"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to create a consign address.<br><br>The following types of address preferences can be created via this method:<ul><li><code>PICK_UP</code></li><li><code>DROP_OFF</code></li><li><code>FORWARD_DEPLOYMENT</code></li><li><code>RDC</code></li><li><code>CN_POST_DROP_OFF</code></li><li><code>CN_POST_PICK_UP</code></li><li><code>HK_POST_DROP_OFF</code></ul>The address information for the consign address must be provided in the <b>consignAddress</b> container. If the call is successful, the <b>addressId</b> for the newly created address will be returned. This ID can then be used when creating a package to specify the consign address to use for the shipment.",
         "operationId": "createConsignPreference",
         "requestBody": {
@@ -1315,18 +1267,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/cpsc_profiles": {
       "get": {
-        "tags": [
-          "cpsc_profiles"
-        ],
+        "tags": ["cpsc_profiles"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve all Consumer Product Safety Committee (CPSC) profiles associated with a user's account.<br><br>Pagination query parameters are provided that allow users to control how many profiles are returned in the response.",
         "operationId": "getCpscProfiles",
         "parameters": [
@@ -1424,18 +1372,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/dropoff_sites": {
       "get": {
-        "tags": [
-          "dropoff_sites"
-        ],
+        "tags": ["dropoff_sites"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve metadata for one or more drop-off sites associated with a seller's eDIS account.<br><br>Pagination query parameters are provided that allow users to control how many drop-off site locations are returned in the response.",
         "operationId": "getDropoffSites",
         "parameters": [
@@ -1533,18 +1477,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/handover_sheet": {
       "get": {
-        "tags": [
-          "handover_sheet"
-        ],
+        "tags": ["handover_sheet"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve the handover sheet for one or more packages in a pickup request.<br><br>The tracking numbers for the packages for which to retrieve handover sheets are specified through the <b>tracking_numbers</b> query parameter.<br><br>The retrieved handover sheet will be returned as a base64 string value, and can be used for confirmation with a pickup contact. Only one handover sheet will be returned for the specified packages.",
         "operationId": "getHandoverSheet",
         "parameters": [
@@ -1655,18 +1595,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/labels": {
       "get": {
-        "tags": [
-          "labels"
-        ],
+        "tags": ["labels"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve shipping labels for the one or more specified packages.<br><br>The packages for which to retrieve shipping labels can be specified through the <b>tracking_numbers</b> query parameter. The page size and print preference settings for the shipping label(s) can also be specified through the query parameters.<br><br>Shipping labels are returned as base64 string values which can be converted to PDF files. A separate file will be returned for each tracking number specified in the request.",
         "operationId": "getLabels",
         "parameters": [
@@ -1809,18 +1745,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package/bulk_cancel_packages": {
       "post": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to cancel multiple packages and their associated tracking numbers.<br><br>The package ID values for the packages to be canceled must be input in the <b>packageIds</b> array of the request.<br><br><span class=\"tablenote\"><b>Note:</b> Packages cannot be cancelled if they are currently being processed.</span> ",
         "operationId": "bulkCancelPackages",
         "requestBody": {
@@ -1943,18 +1875,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package/bulk_confirm_packages": {
       "post": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to confirm the shipping order for multiple packages.<br><br>The package ID values for the packages to be confirmed must be input in the <b>packageIds</b> array of the request.<br><br>After a package is confirmed, the estimated cost will be frozen in your wallet and the pickup request will be submitted.",
         "operationId": "bulkConfirmPackages",
         "requestBody": {
@@ -2082,18 +2010,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package/bulk_delete_packages": {
       "post": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to delete multiple packages.<br><br>The package ID values for the packages to be deleted must be input in the <b>packageIds</b> array of the request.<br><br><span class=\"tablenote\"><b>Note:</b> Packages can only be deleted once they have been cancelled through the <b>cancelPackage</b> or <b>bulkCancelPackages</b> methods and no longer have a tracking number associated with them.</span>",
         "operationId": "bulkDeletePackages",
         "requestBody": {
@@ -2201,18 +2125,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package/{package_id}/cancel": {
       "post": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to cancel a package and its associated tracking number.<br><br>The <b>packageId</b> value of the package to be canceled must be input as a path parameter in the request.<br><br><span class=\"tablenote\"><b>Note:</b> Packages cannot be canceled if they are currently being processed.</span>",
         "operationId": "cancelPackage",
         "parameters": [
@@ -2331,18 +2251,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package/{package_id}/clone": {
       "post": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to clone a package for redelivery, resending the package with the same information input during the <b>createPackage</b> call.<br><br>The <b>packageId</b> value of the package to be cloned must be input as a path parameter in the request.",
         "operationId": "clonePackage",
         "parameters": [
@@ -2458,18 +2374,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package/{package_id}/confirm": {
       "post": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to confirm the shipping order for a package.<br><br>The <b>packageId</b> value of the package to be confirmed must be input as a path parameter in the request.<br><br>After confirmation the estimated cost will be frozen in your wallet and the pickup request will be submitted.",
         "operationId": "confirmPackage",
         "parameters": [
@@ -2598,18 +2510,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package": {
       "post": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to create a package for an order.<br><br>To create a package, the package's shipping information, such as the dimensions, weight, ship from, and ship to address, as well as information about the item(s) it contains must be specified in the request.<br><br>If the call is successful, the <b>packageId</b> and tracking number for the newly created package will be returned.<br><br><span class=\"tablenote\"><b>Note:</b> Sellers should keep track of the returned <b>packageId</b>, as there is no programmatic way to retrieve this value at this time.</span>",
         "operationId": "createPackage",
         "requestBody": {
@@ -2818,18 +2726,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package/{package_id}": {
       "get": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve a package based on the provided package ID value.<br><br>The <b>packageId</b> value of the package to be retrieved must be input as a path parameter in the request. If the call is successful, information about the package is returned, such as the package's shipping information (its dimensions, weight, ship from, and ship to address) and information about the item(s) it contains.",
         "operationId": "getPackage",
         "parameters": [
@@ -2935,16 +2839,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to delete a package.<br><br>The <b>packageId</b> value of the package to be deleted must be input as a path parameter in the request. If the call is successful, HTTP status code <b>204 No Content</b> will be returned, and the package will be deleted.<br><br><span class=\"tablenote\"><b>Note:</b> Packages can only be deleted once they have been cancelled through the <b>cancelPackage</b> or <b>bulkCancelPackages</b> methods and no longer have a tracking number associated with them.</span>",
         "operationId": "deletePackage",
         "parameters": [
@@ -3048,18 +2948,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/package/{order_line_item_id}/item": {
       "get": {
-        "tags": [
-          "package"
-        ],
+        "tags": ["package"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve one or more packages based on the provided order line item ID.<br><br>This method can be followed up with <a href=\"/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-getpackage\">getPackage</a> call to retrieve more detailed information about a specific package.",
         "operationId": "getPackagesByLineItemID",
         "parameters": [
@@ -3165,18 +3061,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/services": {
       "get": {
-        "tags": [
-          "services"
-        ],
+        "tags": ["services"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve metadata on available shipping services, such as the name, description, and directions.",
         "operationId": "getServices",
         "parameters": [
@@ -3293,18 +3185,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
     },
     "/tracking": {
       "get": {
-        "tags": [
-          "tracking"
-        ],
+        "tags": ["tracking"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method can be used to retrieve tracking event details for a package associated with the provided tracking number.<br><br>Each tracking event is returned in the <b>trackingDetails</b> array and includes the description, location, time, and status of the event.",
         "operationId": "getTracking",
         "parameters": [
@@ -3410,9 +3298,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/scope/sell.edelivery"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/scope/sell.edelivery"]
           }
         ]
       }
@@ -3422,9 +3308,7 @@
     "schemas": {
       "AddComplaintRequest": {
         "type": "object",
-        "required": [
-          "complaintRequest"
-        ],
+        "required": ["complaintRequest"],
         "properties": {
           "complaintRequest": {
             "description": "This container is used to specify the information included in a complaint request, such as the complaint reason, date, and type.",
@@ -3435,11 +3319,7 @@
       },
       "AddComplaintRequestData": {
         "type": "object",
-        "required": [
-          "complaintDate",
-          "complaintReason",
-          "complaintType"
-        ],
+        "required": ["complaintDate", "complaintReason", "complaintType"],
         "properties": {
           "affectedPackages": {
             "type": "array",
@@ -3474,9 +3354,7 @@
       },
       "AddPackageRequest": {
         "type": "object",
-        "required": [
-          "packageInfo"
-        ],
+        "required": ["packageInfo"],
         "properties": {
           "packageInfo": {
             "description": "This container is used to specify the information needed to create a package.",
@@ -3487,9 +3365,7 @@
       },
       "AddPackageResponses": {
         "type": "object",
-        "required": [
-          "createPackageResult"
-        ],
+        "required": ["createPackageResult"],
         "properties": {
           "createPackageResult": {
             "description": "This container returns information about the newly created package, including its tracking number and <b>packageId</b> value.",
@@ -3500,11 +3376,7 @@
       },
       "AddPackageResponsesData": {
         "type": "object",
-        "required": [
-          "estimateCost",
-          "packageId",
-          "trackingNumber"
-        ],
+        "required": ["estimateCost", "packageId", "trackingNumber"],
         "properties": {
           "estimateCost": {
             "description": "The estimated shipping cost of the package.",
@@ -3532,10 +3404,7 @@
       "AddressTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the type of an address. | - **SHIP_FROM_ADDRESS**: This enum value indicates that the address is a ship-from address. - **RETURN_ADDRESS**: This enum value indicates that the address is a return address.",
-        "enum": [
-          "SHIP_FROM_ADDRESS",
-          "RETURN_ADDRESS"
-        ]
+        "enum": ["SHIP_FROM_ADDRESS", "RETURN_ADDRESS"]
       },
       "AgentInfoData": {
         "type": "object",
@@ -3557,13 +3426,7 @@
       },
       "AgentModelResponses": {
         "type": "object",
-        "required": [
-          "agentAddress",
-          "agentName",
-          "agentPhone",
-          "agentPreferences",
-          "arName"
-        ],
+        "required": ["agentAddress", "agentName", "agentPhone", "agentPreferences", "arName"],
         "properties": {
           "agentAddress": {
             "type": "string",
@@ -3593,10 +3456,7 @@
       },
       "AgentPreferenceListResponse": {
         "type": "object",
-        "required": [
-          "ebayId",
-          "shippingCountry"
-        ],
+        "required": ["ebayId", "shippingCountry"],
         "properties": {
           "ebayId": {
             "type": "string",
@@ -3658,9 +3518,7 @@
       },
       "BundleDetailResponse": {
         "type": "object",
-        "required": [
-          "bundleDetail"
-        ],
+        "required": ["bundleDetail"],
         "properties": {
           "bundleDetail": {
             "description": "This container returns information about the retrieved bundle, such as its tracking numbers and consign preference ID.",
@@ -3671,10 +3529,7 @@
       },
       "BundleDetailResponseData": {
         "type": "object",
-        "required": [
-          "consignPreferenceId",
-          "trackingNumbers"
-        ],
+        "required": ["consignPreferenceId", "trackingNumbers"],
         "properties": {
           "consignPreferenceId": {
             "type": "string",
@@ -3692,9 +3547,7 @@
       },
       "BundleLabelResponse": {
         "type": "object",
-        "required": [
-          "label"
-        ],
+        "required": ["label"],
         "properties": {
           "label": {
             "description": "This container returns the bundle label information, such as the base64 string value, for the specified bundle.",
@@ -3705,9 +3558,7 @@
       },
       "BundleLabelResponseData": {
         "type": "object",
-        "required": [
-          "base64Str"
-        ],
+        "required": ["base64Str"],
         "properties": {
           "base64Str": {
             "type": "string",
@@ -3718,9 +3569,7 @@
       },
       "CancelPackagesRequest": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "description": "This container is used to specify the package ID values for the packages being canceled.",
@@ -3731,9 +3580,7 @@
       },
       "CancelPackagesRequestData": {
         "type": "object",
-        "required": [
-          "packageIds"
-        ],
+        "required": ["packageIds"],
         "properties": {
           "packageIds": {
             "type": "array",
@@ -3747,9 +3594,7 @@
       },
       "CancelPackagesResponses": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -3763,11 +3608,7 @@
       },
       "CancelPackagesResponsesData": {
         "type": "object",
-        "required": [
-          "message",
-          "packageId",
-          "resultCode"
-        ],
+        "required": ["message", "packageId", "resultCode"],
         "properties": {
           "message": {
             "type": "string",
@@ -3786,9 +3627,7 @@
       },
       "ClonePackageResponses": {
         "type": "object",
-        "required": [
-          "clonePackageResult"
-        ],
+        "required": ["clonePackageResult"],
         "properties": {
           "clonePackageResult": {
             "description": "This container returns the package ID, payment cost, and tracking number for the cloned package.",
@@ -3799,10 +3638,7 @@
       },
       "ClonePackageResponsesData": {
         "type": "object",
-        "required": [
-          "packageId",
-          "trackingNumber"
-        ],
+        "required": ["packageId", "trackingNumber"],
         "properties": {
           "lastMileTrackingNumber": {
             "type": "string",
@@ -3834,9 +3670,7 @@
       },
       "ConfirmPackagesRequest": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "description": "This container is used to specify the package ID values of the packages being confirmed.",
@@ -3847,9 +3681,7 @@
       },
       "ConfirmPackagesRequestData": {
         "type": "object",
-        "required": [
-          "packageIds"
-        ],
+        "required": ["packageIds"],
         "properties": {
           "packageIds": {
             "type": "array",
@@ -3863,9 +3695,7 @@
       },
       "ConfirmPackagesResponses": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -3879,11 +3709,7 @@
       },
       "ConfirmPackagesResponsesData": {
         "type": "object",
-        "required": [
-          "message",
-          "packageId",
-          "resultCode"
-        ],
+        "required": ["message", "packageId", "resultCode"],
         "properties": {
           "message": {
             "type": "string",
@@ -3902,12 +3728,7 @@
       },
       "ConsignPreferenceInfoResponses": {
         "type": "object",
-        "required": [
-          "consignPreferenceId",
-          "consignPreferenceName",
-          "pickupAddress",
-          "type"
-        ],
+        "required": ["consignPreferenceId", "consignPreferenceName", "pickupAddress", "type"],
         "properties": {
           "consignPreferenceId": {
             "type": "string",
@@ -3952,11 +3773,7 @@
       },
       "CpscProfile": {
         "type": "object",
-        "required": [
-          "cpscProfileId",
-          "name",
-          "type"
-        ],
+        "required": ["cpscProfileId", "name", "type"],
         "properties": {
           "cpscProfileId": {
             "type": "string",
@@ -3976,16 +3793,11 @@
       "CpscTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the type of a CPSC profile. | - **REF_PGA**: This enum value indicates that the CPSC profile type is Reference PGA. - **FULL_PGA**: This enum value indicates that the CPSC profile type is Full PGA.",
-        "enum": [
-          "REF_PGA",
-          "FULL_PGA"
-        ]
+        "enum": ["REF_PGA", "FULL_PGA"]
       },
       "CreateAddressPreferenceRequest": {
         "type": "object",
-        "required": [
-          "shipFromAddress"
-        ],
+        "required": ["shipFromAddress"],
         "properties": {
           "shipFromAddress": {
             "description": "This container is used to specify the address details used to create an address.",
@@ -4067,9 +3879,7 @@
       },
       "CreateAddressPreferenceResponses": {
         "type": "object",
-        "required": [
-          "shipFromAddressId"
-        ],
+        "required": ["shipFromAddressId"],
         "properties": {
           "shipFromAddressId": {
             "description": "This container specifies the unique identifier of the newly created address.",
@@ -4080,9 +3890,7 @@
       },
       "CreateAddressPreferenceResponsesData": {
         "type": "object",
-        "required": [
-          "addressId"
-        ],
+        "required": ["addressId"],
         "properties": {
           "addressId": {
             "type": "string",
@@ -4093,9 +3901,7 @@
       },
       "CreateBundleRequest": {
         "type": "object",
-        "required": [
-          "bundle"
-        ],
+        "required": ["bundle"],
         "properties": {
           "bundle": {
             "description": "This container is used to specify the information needed to create a bundle, such as the consign address associated with the bundle and the tracking numbers of the packages to be included in the bundle.",
@@ -4106,10 +3912,7 @@
       },
       "CreateBundleRequestData": {
         "type": "object",
-        "required": [
-          "consignPreferenceId",
-          "trackingNumbers"
-        ],
+        "required": ["consignPreferenceId", "trackingNumbers"],
         "properties": {
           "consignPreferenceId": {
             "type": "string",
@@ -4127,9 +3930,7 @@
       },
       "CreateBundleResponse": {
         "type": "object",
-        "required": [
-          "bundle"
-        ],
+        "required": ["bundle"],
         "properties": {
           "bundle": {
             "description": "This container returns information about the newly created bundle, such as its <b>bundleId</b> value.",
@@ -4140,9 +3941,7 @@
       },
       "CreateBundleResponseData": {
         "type": "object",
-        "required": [
-          "bundleId"
-        ],
+        "required": ["bundleId"],
         "properties": {
           "bundleId": {
             "type": "string",
@@ -4153,9 +3952,7 @@
       },
       "CreateConsignPreferenceRequest": {
         "type": "object",
-        "required": [
-          "consignAddress"
-        ],
+        "required": ["consignAddress"],
         "properties": {
           "consignAddress": {
             "description": "This container is used to specify the address details used to create a consign address.",
@@ -4166,10 +3963,7 @@
       },
       "CreateConsignPreferenceRequestData": {
         "type": "object",
-        "required": [
-          "consignPreferenceName",
-          "type"
-        ],
+        "required": ["consignPreferenceName", "type"],
         "properties": {
           "consignPreferenceName": {
             "type": "string",
@@ -4196,9 +3990,7 @@
       },
       "CreateConsignPreferenceResponses": {
         "type": "object",
-        "required": [
-          "consignAddressId"
-        ],
+        "required": ["consignAddressId"],
         "properties": {
           "consignAddressId": {
             "description": "This container specifies the unique identifier of the newly created consign address.",
@@ -4209,9 +4001,7 @@
       },
       "CreateConsignPreferenceResponsesData": {
         "type": "object",
-        "required": [
-          "consignPreferenceId"
-        ],
+        "required": ["consignPreferenceId"],
         "properties": {
           "consignPreferenceId": {
             "type": "string",
@@ -4383,9 +4173,7 @@
       },
       "DeletePackagesRequest": {
         "type": "object",
-        "required": [
-          "requests"
-        ],
+        "required": ["requests"],
         "properties": {
           "requests": {
             "description": "This container is used to specify the package ID values for the packages being deleted.",
@@ -4397,9 +4185,7 @@
       "DeletePackagesRequestData": {
         "description": "This type is used to specify the package ID values for the packages being deleted.",
         "type": "object",
-        "required": [
-          "packageIds"
-        ],
+        "required": ["packageIds"],
         "properties": {
           "packageIds": {
             "type": "array",
@@ -4412,9 +4198,7 @@
       },
       "DeletePackagesResponses": {
         "type": "object",
-        "required": [
-          "responses"
-        ],
+        "required": ["responses"],
         "properties": {
           "responses": {
             "type": "array",
@@ -4428,11 +4212,7 @@
       },
       "DeletePackagesResponsesData": {
         "type": "object",
-        "required": [
-          "message",
-          "packageId",
-          "resultCode"
-        ],
+        "required": ["message", "packageId", "resultCode"],
         "properties": {
           "message": {
             "type": "string",
@@ -4473,11 +4253,7 @@
           "category": {
             "type": "string",
             "description": "Identifies the type of error.",
-            "enum": [
-              "APPLICATION",
-              "BUSINESS",
-              "REQUEST"
-            ]
+            "enum": ["APPLICATION", "BUSINESS", "REQUEST"]
           },
           "domain": {
             "type": "string",
@@ -4597,9 +4373,7 @@
       },
       "GetActualCostResponses": {
         "type": "object",
-        "required": [
-          "actualCosts"
-        ],
+        "required": ["actualCosts"],
         "properties": {
           "actualCosts": {
             "type": "array",
@@ -4676,9 +4450,7 @@
       },
       "GetAddressPreferenceListResponses": {
         "type": "object",
-        "required": [
-          "addressPreferenceList"
-        ],
+        "required": ["addressPreferenceList"],
         "properties": {
           "addressPreferenceList": {
             "description": "This container returns all ship-from and/or return addresses associated with a seller's eDIS account.",
@@ -4689,9 +4461,7 @@
       },
       "GetAddressPreferenceListResponsesData": {
         "type": "object",
-        "required": [
-          "addresses"
-        ],
+        "required": ["addresses"],
         "properties": {
           "addresses": {
             "type": "array",
@@ -4803,9 +4573,7 @@
       },
       "GetAgentListResponses": {
         "type": "object",
-        "required": [
-          "agentList"
-        ],
+        "required": ["agentList"],
         "properties": {
           "agentList": {
             "description": "This container returns a list of all EU AR agents associated with your eDIS account and their information.",
@@ -4816,14 +4584,7 @@
       },
       "GetAgentListResponsesData": {
         "type": "object",
-        "required": [
-          "agents",
-          "href",
-          "limit",
-          "next",
-          "offset",
-          "total"
-        ],
+        "required": ["agents", "href", "limit", "next", "offset", "total"],
         "properties": {
           "agents": {
             "type": "array",
@@ -4864,9 +4625,7 @@
       },
       "GetBatteryQualListResponses": {
         "type": "object",
-        "required": [
-          "batteryQualificationList"
-        ],
+        "required": ["batteryQualificationList"],
         "properties": {
           "batteryQualificationList": {
             "description": "This container returns a list of all battery qualifications associated with an eDIS account.",
@@ -4877,13 +4636,7 @@
       },
       "GetBatteryQualListResponsesData": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "qualifications",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "qualifications", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -4924,9 +4677,7 @@
       },
       "GetConsignPreferenceListResponses": {
         "type": "object",
-        "required": [
-          "consignPreferenceList"
-        ],
+        "required": ["consignPreferenceList"],
         "properties": {
           "consignPreferenceList": {
             "description": "This container returns a list of all consign addresses associated with a seller's eDIS account.",
@@ -4937,9 +4688,7 @@
       },
       "GetConsignPreferenceListResponsesData": {
         "type": "object",
-        "required": [
-          "consignPreferences"
-        ],
+        "required": ["consignPreferences"],
         "properties": {
           "consignPreferences": {
             "type": "array",
@@ -4994,9 +4743,7 @@
       },
       "GetDropoffSiteListResponses": {
         "type": "object",
-        "required": [
-          "dropoffSiteList"
-        ],
+        "required": ["dropoffSiteList"],
         "properties": {
           "dropoffSiteList": {
             "description": "This container returns a list of all of the drop-off site locations associated with an eDIS account.",
@@ -5075,13 +4822,7 @@
       },
       "GetDropoffSitesResponsesData": {
         "type": "object",
-        "required": [
-          "dropoffSites",
-          "href",
-          "limit",
-          "offset",
-          "total"
-        ],
+        "required": ["dropoffSites", "href", "limit", "offset", "total"],
         "properties": {
           "dropoffSites": {
             "type": "array",
@@ -5122,9 +4863,7 @@
       },
       "GetHandoverSheetResponses": {
         "type": "object",
-        "required": [
-          "handoverSheet"
-        ],
+        "required": ["handoverSheet"],
         "properties": {
           "handoverSheet": {
             "description": "This container returns the base64 string value for a handover sheet.",
@@ -5135,9 +4874,7 @@
       },
       "GetHandoverSheetResponsesData": {
         "type": "object",
-        "required": [
-          "base64Str"
-        ],
+        "required": ["base64Str"],
         "properties": {
           "base64Str": {
             "type": "string",
@@ -5148,9 +4885,7 @@
       },
       "GetItemPackageIdResponses": {
         "type": "object",
-        "required": [
-          "itemPackages"
-        ],
+        "required": ["itemPackages"],
         "properties": {
           "itemPackages": {
             "type": "array",
@@ -5164,11 +4899,7 @@
       },
       "GetItemPackageIdResponsesData": {
         "type": "object",
-        "required": [
-          "packageId",
-          "packageStatus",
-          "trackingNumber"
-        ],
+        "required": ["packageId", "packageStatus", "trackingNumber"],
         "properties": {
           "packageId": {
             "type": "string",
@@ -5187,9 +4918,7 @@
       },
       "GetLabelListResponses": {
         "type": "object",
-        "required": [
-          "labels"
-        ],
+        "required": ["labels"],
         "properties": {
           "labels": {
             "type": "array",
@@ -5203,12 +4932,7 @@
       },
       "GetLabelListResponsesData": {
         "type": "object",
-        "required": [
-          "base64Str",
-          "message",
-          "resultCode",
-          "trackingNumber"
-        ],
+        "required": ["base64Str", "message", "resultCode", "trackingNumber"],
         "properties": {
           "base64Str": {
             "type": "string",
@@ -5231,9 +4955,7 @@
       },
       "GetPackageDetailResponses": {
         "type": "object",
-        "required": [
-          "packageDetail"
-        ],
+        "required": ["packageDetail"],
         "properties": {
           "packageDetail": {
             "description": "This container returns the details for the specified package.",
@@ -5338,9 +5060,7 @@
       },
       "GetServiceListResponses": {
         "type": "object",
-        "required": [
-          "serviceList"
-        ],
+        "required": ["serviceList"],
         "properties": {
           "serviceList": {
             "description": "This container returns shipping service metadata associated with a seller's eDIS account.",
@@ -5351,13 +5071,7 @@
       },
       "GetServiceListResponsesData": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "services",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "services", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -5398,9 +5112,7 @@
       },
       "GetTrackingDetailResponses": {
         "type": "object",
-        "required": [
-          "trackingDetails"
-        ],
+        "required": ["trackingDetails"],
         "properties": {
           "trackingDetails": {
             "type": "array",
@@ -5472,21 +5184,12 @@
       },
       "IncotermEnum": {
         "description": "This enumerated type defines the incoterm for a shipping service. | - **DDP**: This enum value indicates that the incoterm is Delivery Duty Paid and the seller pays the import tax. - **DDU**: This enum value indicates that the incoterm is Delivery Duty Unpaid and the buyer pays the import tax.",
-        "enum": [
-          "DDP",
-          "DDU"
-        ],
+        "enum": ["DDP", "DDU"],
         "type": "string"
       },
       "ItemRequest": {
         "type": "object",
-        "required": [
-          "orderId",
-          "postedQuantity",
-          "soldDate",
-          "soldPrice",
-          "soldQuantity"
-        ],
+        "required": ["orderId", "postedQuantity", "soldDate", "soldPrice", "soldQuantity"],
         "properties": {
           "buyerId": {
             "type": "string",
@@ -5816,10 +5519,7 @@
       "PickUpTimeTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the pickup time window associated with a pickup-from address. | - **TIME_14_16**: This enum value indicates that the pickup window for the consign address is between 14:00 and 16:00. - **TIME_16_18**: This enum value indicates that the pickup window for the consign address is between 16:00 and 18:00. ",
-        "enum": [
-          "TIME_14_16",
-          "TIME_16_18"
-        ]
+        "enum": ["TIME_14_16", "TIME_16_18"]
       },
       "PickupAddressRequestData": {
         "type": "object",
@@ -5947,12 +5647,7 @@
       },
       "ServiceInfoResponses": {
         "type": "object",
-        "required": [
-          "maxLength",
-          "maxTotalLength",
-          "maxWeight",
-          "shippingServiceId"
-        ],
+        "required": ["maxLength", "maxTotalLength", "maxWeight", "shippingServiceId"],
         "properties": {
           "descriptionEn": {
             "type": "string",
@@ -6139,11 +5834,7 @@
       },
       "SkuRequest": {
         "type": "object",
-        "required": [
-          "nameEn",
-          "nameZh",
-          "weight"
-        ],
+        "required": ["nameEn", "nameZh", "weight"],
         "properties": {
           "cpscProfileId": {
             "type": "string",

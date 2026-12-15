@@ -1,5 +1,22 @@
 # ChangeLog
 
+## 0.5.0 (12/14/2026)
+
+### Added
+
+- `OtherApisClient.graphql`: a GraphQL client (`OtherApisGraphQLClient`) with the `user` operation, moved from the account-management SDK.
+- `DynamicGraphQLClient` for running your own GraphQL documents, and `GraphQLException` for GraphQL errors.
+- `graphQLBaseUrl` configuration option; `graphqlapi.sandbox.ebay.com` is now an allowed host.
+- `OtherApisException.responseBody` holds the decoded error response body, including eBay's `errors` array.
+
+### Fixed
+
+- REST errors keep their HTTP status. `OtherApisException.statusCode` is now set for every HTTP error response, and the message reads `HTTP <status>: <eBay error message>` instead of `Unknown error`.
+
+### Changed
+
+- Regenerated from the latest SDK definitions.
+
 ## 0.4.0 (11/26/2026)
 
 ### Breaking changes

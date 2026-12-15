@@ -17,6 +17,8 @@ import { IdentityClient, InternationalShippingClient, TranslationClient, VeroApi
 import { KiotaAuthProvider } from "./configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "./configuration/requestOptions.js";
 import type { OtherApisConfiguration } from "./configuration/otherApisConfiguration.js";
+import { DynamicGraphQLClient } from "./clients/graphql/dynamicGraphQLClient.js";
+import { OtherApisGraphQLClient } from "./clients/graphql/otherApisGraphQLClient.js";
 
 const DEFAULT_CONFIG: Required<OtherApisConfiguration> = {
   accessToken: "",
@@ -26,6 +28,7 @@ const DEFAULT_CONFIG: Required<OtherApisConfiguration> = {
   internationalShippingBaseUrl: "https://api.ebay.com/sell/edelivery_international_shipping/v1",
   translationBaseUrl: "https://api.ebay.com/commerce/translation/v1_beta",
   veroApiV2BaseUrl: "https://api.ebay.com/commerce/vero/v2",
+  graphQLBaseUrl: "https://api.ebay.com/graphql",
 };
 
 /** Main facade for the Other APIs SDK. */
@@ -34,6 +37,7 @@ export class OtherApisClient {
   readonly internationalShipping: InternationalShippingClient;
   readonly translation: TranslationClient;
   readonly veroApiV2: VeroApiV2Client;
+  readonly graphql: OtherApisGraphQLClient;
 
   constructor(config?: OtherApisConfiguration) {
     const { accessToken: providedToken, ...configWithoutToken } = config ?? {};
@@ -63,10 +67,12 @@ export class OtherApisClient {
     assertTrustedUrl(merged.internationalShippingBaseUrl, merged.allowedHosts);
     assertTrustedUrl(merged.translationBaseUrl, merged.allowedHosts);
     assertTrustedUrl(merged.veroApiV2BaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.graphQLBaseUrl, merged.allowedHosts);
     const auth = new KiotaAuthProvider(merged);
     this.identity = new IdentityClient(merged, auth);
     this.internationalShipping = new InternationalShippingClient(merged, auth);
     this.translation = new TranslationClient(merged, auth);
     this.veroApiV2 = new VeroApiV2Client(merged, auth);
+    this.graphql = new OtherApisGraphQLClient(new DynamicGraphQLClient(merged), merged);
   }
 }

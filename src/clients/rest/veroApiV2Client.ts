@@ -51,7 +51,6 @@ export class VeroApiV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getVeroReasonCode({
         client: this.client,
-        throwOnError: true,
         path: { vero_reason_code_id: veroReasonCodeId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -66,7 +65,6 @@ export class VeroApiV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getVeroReasonCodes({
         client: this.client,
-        throwOnError: true,
         headers: { ...this.headers(accessToken, requestOptions), ...(xEbayCMarketplaceId === undefined ? {} : { "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId }) },
       })
     );
@@ -80,7 +78,6 @@ export class VeroApiV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       reportVeroViolations({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -96,7 +93,6 @@ export class VeroApiV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getVeroReport({
         client: this.client,
-        throwOnError: true,
         path: { vero_report_id: veroReportId },
         query,
         headers: this.headers(accessToken, requestOptions),
@@ -112,7 +108,6 @@ export class VeroApiV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getVeroReportItems({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })

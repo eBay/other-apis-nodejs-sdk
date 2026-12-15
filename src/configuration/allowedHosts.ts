@@ -18,6 +18,7 @@ export const DEFAULT_ALLOWED_HOSTS = [
   "api.sandbox.ebay.com",
   "apiz.ebay.com",
   "apiz.sandbox.ebay.com",
+  "graphqlapi.sandbox.ebay.com",
 ];
 
 /** Hosts that may use plain http, for example a local mock server. They must still be allowed hosts. */

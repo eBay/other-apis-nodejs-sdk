@@ -23,5 +23,10 @@ export {
   VeroApiV2Client,
 } from "./clients/rest/index.js";
 export {
+  DynamicGraphQLClient,
+  OtherApisGraphQLClient,
+} from "./clients/graphql/index.js";
+export {
   OtherApisException,
+  GraphQLException,
 } from "./exceptions/index.js";

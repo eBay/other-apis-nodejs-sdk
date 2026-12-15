@@ -43,7 +43,6 @@ export class TranslationClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       translate({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })

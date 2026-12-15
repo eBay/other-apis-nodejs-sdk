@@ -107,6 +107,13 @@ npx --yes \
   -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/vero-api-v2.json -o src/generated/vero-api-v2 -c @hey-api/client-fetch
 
+echo "Generating typed GraphQL SDK..."
+npx --yes \
+  -p @graphql-codegen/cli@7.4.1 \
+  -p @graphql-codegen/typescript-operations@6.1.6 \
+  -p @graphql-codegen/typescript-graphql-request@7.1.0 \
+  graphql-codegen --config codegen.yml
+
 echo "Adding .js extensions to generated relative imports..."
 # hey-api and graphql-codegen emit extensionless relative specifiers, which NodeNext rejects.
 # A specifier naming a directory, such as hey-api's bundled ./client, resolves to its index.
