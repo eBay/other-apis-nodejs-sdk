@@ -13,3 +13,4 @@
 // limitations under the License.
 
 export { OtherApisException } from "./otherApisException.js";
+export { GraphQLException } from "./graphQLException.js";

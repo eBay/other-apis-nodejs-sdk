@@ -41,7 +41,6 @@ export class IdentityClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getUser({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );

@@ -95,7 +95,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getActualCosts({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -109,7 +108,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getAddressPreferences({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -123,7 +121,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       createAddressPreference({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -138,7 +135,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getAgents({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -153,7 +149,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getBatteryQualifications({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -168,7 +163,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       cancelBundle({
         client: this.client,
-        throwOnError: true,
         path: { bundle_id: bundleId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -183,7 +177,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       createBundle({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -198,7 +191,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getBundle({
         client: this.client,
-        throwOnError: true,
         path: { bundle_id: bundleId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -213,7 +205,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getBundleLabel({
         client: this.client,
-        throwOnError: true,
         path: { bundle_id: bundleId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -228,7 +219,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       createComplaint({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -242,7 +232,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getConsignPreferences({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -256,7 +245,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       createConsignPreference({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -271,7 +259,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getCpscProfiles({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -286,7 +273,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getDropoffSites({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -301,7 +287,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getHandoverSheet({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -316,7 +301,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getLabels({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -331,7 +315,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       bulkCancelPackages({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -346,7 +329,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       bulkConfirmPackages({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -361,7 +343,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       bulkDeletePackages({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -376,7 +357,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       cancelPackage({
         client: this.client,
-        throwOnError: true,
         path: { package_id: packageId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -391,7 +371,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       clonePackage({
         client: this.client,
-        throwOnError: true,
         path: { package_id: packageId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -406,7 +385,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       confirmPackage({
         client: this.client,
-        throwOnError: true,
         path: { package_id: packageId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -421,7 +399,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       createPackage({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -436,7 +413,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getPackage({
         client: this.client,
-        throwOnError: true,
         path: { package_id: packageId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -451,7 +427,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       deletePackage({
         client: this.client,
-        throwOnError: true,
         path: { package_id: packageId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -466,7 +441,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getPackagesByLineItemId({
         client: this.client,
-        throwOnError: true,
         path: { order_line_item_id: orderLineItemId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -481,7 +455,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getServices({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -496,7 +469,6 @@ export class InternationalShippingClient extends GeneratedRestClient<HeyApiClien
     return this.run(() =>
       getTracking({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })

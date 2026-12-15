@@ -16,12 +16,15 @@
 export class OtherApisException extends Error {
   public readonly cause?: Error;
   public readonly statusCode?: number;
+  /** The decoded body of the HTTP error response: parsed JSON, or text when it is not JSON. */
+  public readonly responseBody?: unknown;
 
-  constructor(message: string, cause?: Error, statusCode?: number) {
+  constructor(message: string, cause?: Error, statusCode?: number, responseBody?: unknown) {
     super(message);
     this.name = "OtherApisException";
     this.cause = cause;
     this.statusCode = statusCode;
+    this.responseBody = responseBody;
     Object.setPrototypeOf(this, OtherApisException.prototype);
   }
 }

@@ -23,15 +23,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/translate": {
       "post": {
-        "tags": [
-          "language"
-        ],
+        "tags": ["language"],
         "description": "This method translates listing title and listing description text from one language into another. For a full list of supported language translations, see the <a href=\"/develop/guides-v2/other-apis-guide#supported-languages\" target=\"_blank\">table</a>.",
         "operationId": "translate",
         "parameters": [
@@ -57,9 +53,7 @@
                   "value": {
                     "from": "en",
                     "to": "de",
-                    "text": [
-                      "Bernina 790e Pro Embroidery Long Arm Sewing Machine"
-                    ],
+                    "text": ["Bernina 790e Pro Embroidery Long Arm Sewing Machine"],
                     "translationContext": "ITEM_TITLE"
                   }
                 }
@@ -176,9 +170,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope"]
           }
         ],
         "summary": "Translate text from one language to another"
@@ -246,16 +238,12 @@
           "name": {
             "type": "string",
             "description": "The object of the error.",
-            "examples": [
-              "categoryId"
-            ]
+            "examples": ["categoryId"]
           },
           "value": {
             "type": "string",
             "description": "The value of the object.",
-            "examples": [
-              "1234"
-            ]
+            "examples": ["1234"]
           }
         },
         "description": "Used to specify information relevant to the end user/client."
@@ -263,18 +251,7 @@
       "LanguageEnum": {
         "type": "string",
         "description": "This enumeration type lists the languages that are currently supported for either input or output text. For a full list of supported language translations, see the Supported languages <a href=\"/develop/guides-v2/other-apis-guide#supported-languages\" target=\"_blank\">table</a>. | - **de**: Indicates the language of the input or output text is German. - **en**: Indicates the language of the input or output text is English. - **es**: Indicates the language of the input or output text is Spanish. - **fr**: Indicates the language of the input or output text is French. - **it**: Indicates the language of the input or output text is Italian. - **ja**: Indicates the language of the input or output text is Japanese. - **pl**: Indicates the language of the input or output text is Polish. - **pt**: Indicates the language of the input or output text is Portuguese. - **ru**: Indicates the language of the input or output text is Russian. - **zh**: Indicates the language of the input or output text is Chinese.",
-        "enum": [
-          "de",
-          "en",
-          "es",
-          "fr",
-          "it",
-          "ja",
-          "pl",
-          "pt",
-          "ru",
-          "zh"
-        ]
+        "enum": ["de", "en", "es", "fr", "it", "ja", "pl", "pt", "ru", "zh"]
       },
       "TranslateRequest": {
         "type": "object",
@@ -287,9 +264,7 @@
                 "$ref": "#/components/schemas/LanguageEnum"
               }
             ],
-            "examples": [
-              "en"
-            ]
+            "examples": ["en"]
           },
           "text": {
             "type": "array",
@@ -307,9 +282,7 @@
                 "$ref": "#/components/schemas/LanguageEnum"
               }
             ],
-            "examples": [
-              "de"
-            ]
+            "examples": ["de"]
           },
           "translationContext": {
             "description": "Input the listing entity to be translated.<br><br><b>Valid Values:</b> <code>ITEM_TITLE</code> and <code>ITEM_DESCRIPTION</code></p>",
@@ -319,18 +292,11 @@
                 "$ref": "#/components/schemas/TranslationContextEnum"
               }
             ],
-            "examples": [
-              "ITEM_TITLE"
-            ]
+            "examples": ["ITEM_TITLE"]
           }
         },
         "description": "This is the base type of the <b>translate</b> method request payload.",
-        "required": [
-          "from",
-          "text",
-          "to",
-          "translationContext"
-        ]
+        "required": ["from", "text", "to", "translationContext"]
       },
       "TranslateResponse": {
         "type": "object",
@@ -343,9 +309,7 @@
                 "$ref": "#/components/schemas/LanguageEnum"
               }
             ],
-            "examples": [
-              "en"
-            ]
+            "examples": ["en"]
           },
           "to": {
             "description": "The enumeration value indicates the language of the translated text.",
@@ -355,9 +319,7 @@
                 "$ref": "#/components/schemas/LanguageEnum"
               }
             ],
-            "examples": [
-              "de"
-            ]
+            "examples": ["de"]
           },
           "translations": {
             "type": "array",
@@ -368,11 +330,7 @@
           }
         },
         "description": "This is the base type of the <b>translate</b> method response payload.",
-        "required": [
-          "from",
-          "to",
-          "translations"
-        ]
+        "required": ["from", "to", "translations"]
       },
       "Translation": {
         "type": "object",
@@ -380,31 +338,21 @@
           "originalText": {
             "type": "string",
             "description": "The original text, in the language specified in the <b>from</b> field, that was input into the <b>text</b> field in the request.",
-            "examples": [
-              "Bernina 790e Pro Embroidery Long Arm Sewing Machine"
-            ]
+            "examples": ["Bernina 790e Pro Embroidery Long Arm Sewing Machine"]
           },
           "translatedText": {
             "type": "string",
             "description": "The translation of the original text into the language specified in the <b>to</b> field.",
-            "examples": [
-              "Bernina 790e Pro Stickerei Langarm N?hmaschine"
-            ]
+            "examples": ["Bernina 790e Pro Stickerei Langarm N?hmaschine"]
           }
         },
         "description": "This type is used by the <b>translations</b> array, which shows the original text supplied by the user in the request payload, and the text translated by eBay.<br><br>Only one input string can be translated at this time. Support for multiple continuous text strings are expected in the future.",
-        "required": [
-          "originalText",
-          "translatedText"
-        ]
+        "required": ["originalText", "translatedText"]
       },
       "TranslationContextEnum": {
         "type": "string",
         "description": "This enumeration type indicates the listing entities that may be translated with the Translation API. | - **ITEM_TITLE**: This value is input into the <b>translationContext</b> input field if the user wishes to translate a listing title. - **ITEM_DESCRIPTION**: This value is input into the <b>translationContext</b> input field if the user wishes to translate a listing description.",
-        "enum": [
-          "ITEM_TITLE",
-          "ITEM_DESCRIPTION"
-        ]
+        "enum": ["ITEM_TITLE", "ITEM_DESCRIPTION"]
       }
     },
     "securitySchemes": {

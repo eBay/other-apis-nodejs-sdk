@@ -37,6 +37,25 @@ function errorStatusCode(error: unknown): number | undefined {
   return undefined;
 }
 
+/** What a hey-api call resolves to without `throwOnError`. */
+type HeyApiResult<T> = { data?: T; error?: unknown; response?: Response };
+
+/** The first eBay error message in a decoded `{ errors: [{ message }] }` body. */
+function ebayErrorMessage(body: unknown): string | undefined {
+  if (!body || typeof body !== "object") return undefined;
+  const errors = (body as { errors?: unknown }).errors;
+  const first: unknown = Array.isArray(errors) ? errors[0] : body;
+  const message = first && typeof first === "object" ? (first as { message?: unknown }).message : undefined;
+  return typeof message === "string" && message !== "" ? message : undefined;
+}
+
+function errorMessage(error: unknown, status: number | undefined): string {
+  if (error instanceof Error) return error.message;
+  const detail = typeof error === "string" && error !== "" ? error : ebayErrorMessage(error);
+  if (status === undefined) return detail ?? "Unknown error";
+  return detail === undefined ? `HTTP ${status}` : `HTTP ${status}: ${detail}`;
+}
+
 /**
  * Shared plumbing for the typed REST wrappers. The wrappers delegate to the generated
  * hey-api functions, which perform the HTTP. Each wrapper passes the client generated for
@@ -78,23 +97,34 @@ export abstract class GeneratedRestClient<TClient> {
     return headers;
   }
 
-  /** Unwraps `{ data }` and maps transport errors. The per-call token is an argument, not ambient state. */
-  protected async run<T>(op: () => Promise<{ data?: T }>): Promise<T> {
+  /**
+   * Unwraps `{ data }`. An HTTP error response or a transport failure becomes
+   * OtherApisException carrying the HTTP status and the decoded error body. The hey-api call
+   * runs without `throwOnError`, because hey-api throws only the error body and drops the status.
+   */
+  protected async run<T>(op: () => Promise<HeyApiResult<T>>): Promise<T> {
+    let result: HeyApiResult<T>;
     try {
-      const result = await op();
-      return result.data as T;
+      result = await op();
     } catch (error) {
-      const message =
-        error instanceof Error
-          ? error.message
-          : typeof error === "string"
-            ? error
-            : "Unknown error";
       throw new OtherApisException(
-        message,
+        errorMessage(error, undefined),
         error instanceof Error ? error : undefined,
         errorStatusCode(error)
       );
     }
+    if (result.error === undefined) {
+      return result.data as T;
+    }
+    const error = result.error;
+    const response = result.response;
+    const status =
+      response !== undefined && !response.ok ? response.status : errorStatusCode(error);
+    throw new OtherApisException(
+      errorMessage(error, status),
+      error instanceof Error ? error : undefined,
+      status,
+      error instanceof Error ? undefined : error
+    );
   }
 }
