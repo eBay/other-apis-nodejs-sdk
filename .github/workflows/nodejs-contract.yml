@@ -1,0 +1,72 @@
+name: Reusable Node.js SDK contract regression
+
+on:
+  workflow_call:
+    inputs:
+      spec-directory:
+        description: Directory containing OpenAPI JSON specs
+        type: string
+        default: specs/openapi
+      graphql-operations:
+        description: Directory containing SDK GraphQL operations
+        type: string
+        default: src/graphql/operations
+      graphql-schema:
+        description: Base GraphQL schema under specs (missing file skips GraphQL)
+        type: string
+        default: specs/eBay_Graph.graphqls
+      client-class:
+        description: Optional exported SDK facade class name (auto-discovered by default)
+        type: string
+        default: ''
+      base-urls:
+        description: Optional JSON object overriding inferred configuration base URL paths
+        type: string
+        default: '{}'
+      token-property:
+        description: Configuration property for the bearer token
+        type: string
+        default: accessToken
+      node-version:
+        description: Node.js version used to install and build the SDK
+        type: string
+        default: '24'
+      include-errors:
+        description: Include declared 4xx responses
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build SDK
+        run: npm run build
+
+      - name: Run SDK contract tests
+        uses: ./.github/actions/contract-test
+        env:
+          CONTRACT_NODEJS_CLIENT_CLASS: ${{ inputs.client-class }}
+          CONTRACT_NODEJS_BASE_URLS: ${{ inputs.base-urls }}
+          CONTRACT_NODEJS_TOKEN_PROPERTY: ${{ inputs.token-property }}
+        with:
+          spec-directory: ${{ inputs.spec-directory }}
+          graphql-operations: ${{ inputs.graphql-operations }}
+          graphql-schema: ${{ inputs.graphql-schema }}
+          adapter-command: node "$CONTRACT_ACTION_PATH/../../../tools/contract-test/adapters/nodejs/adapter.mjs"
+          include-errors: ${{ inputs.include-errors }}
