@@ -23,8 +23,17 @@ generates:
       gqlImport: graphql-tag#gql
       rawRequest: false
       skipTypename: false
+      strictScalars: true
       scalars:
+        CountryCode: string
         DateTime: string
-        Date: string
+        Decimal: string
+        Duration: string
+        Epid: string
+        HttpOrHttpsUrl: string
+        HttpsUrl: string
+        IdempotencyKey: string
+        Invoicee: string
         Long: number
-        BigDecimal: string
+        Percentage: number
+        Time: string
