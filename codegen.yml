@@ -25,6 +25,7 @@ generates:
       skipTypename: false
       strictScalars: true
       scalars:
+        BigIntAsString: string
         CountryCode: string
         DateTime: string
         Decimal: string
