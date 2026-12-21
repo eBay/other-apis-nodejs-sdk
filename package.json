@@ -21,7 +21,6 @@
     "lint": "npx oxlint src",
     "clean": "rm -rf dist",
     "generate": "bash generate.sh",
-    "generate:graphql": "graphql-codegen --config codegen.ts",
     "test": "node --test dist/__tests__/*.test.js"
   },
   "dependencies": {
@@ -30,11 +29,6 @@
     "graphql-tag": "^2.12.7"
   },
   "devDependencies": {
-    "@graphql-codegen/cli": "^7.4.1",
-    "@graphql-codegen/typescript": "^6.1.0",
-    "@graphql-codegen/typescript-graphql-request": "^7.1.0",
-    "@graphql-codegen/typescript-operations": "^6.1.6",
-    "@hey-api/openapi-ts": "^0.99.0",
     "@types/node": "^20.14.0",
     "oxlint": "^0.16.0",
     "typescript": "^6.0.3"
