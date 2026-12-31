@@ -51,7 +51,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -88,7 +88,7 @@ export type TranslateRequest = {
      */
     from: LanguageEnum;
     /**
-     * The input text to translate. The maximum number of characters permitted is determined by the <b>translationContext</b> value:<ul><li><code>ITEM_TITLE</code>: 1000 characters maximum</li><li><code>ITEM_DESCRIPTION</code>: 20,000 characters maximum.<br><span class="tablenote"><b>Note:</b> When translating <code>ITEM_DESCRIPTION</code> text, HTML/CSS markup and links can be included and will not count toward this 20,000 character limit.</span></li></ul><span class="tablenote"><b>Note:</b> Currently, only one input string can be translated per API call. Support for multiple continuous text strings are expected in the future.</span>
+     * The input text to translate. The maximum number of characters permitted is determined by the <b>translationContext</b> value:<ul><li><code>ITEM_TITLE</code>: 1000 characters maximum</li><li><code>ITEM_DESCRIPTION</code>: 20,000 characters maximum.<br><span class="tablenote"><b>Note:</b> When translating <code>ITEM_DESCRIPTION</code> text, HTML/CSS markup and links can be included and will not count toward this 20,000 character limit.</span></li></ul><span class="tablenote"><b>Note:</b> Currently, only one input string can be translated per API call. Support for multiple continuous text strings is expected in the future.</span>
      */
     text: Array<string>;
     /**
@@ -114,13 +114,13 @@ export type TranslateResponse = {
      */
     to: LanguageEnum;
     /**
-     * An array showing the input and translated text. Only one input string can be translated at this time. Support for multiple continuous text strings are expected in the future.
+     * An array showing the input and translated text. Only one input string can be translated at this time. Support for multiple continuous text strings is expected in the future.
      */
     translations: Array<Translation>;
 };
 
 /**
- * This type is used by the <b>translations</b> array, which shows the original text supplied by the user in the request payload, and the text translated by eBay.<br><br>Only one input string can be translated at this time. Support for multiple continuous text strings are expected in the future.
+ * This type is used by the <b>translations</b> array, which shows the original text supplied by the user in the request payload, and the text translated by eBay.<br><br>Only one input string can be translated at this time. Support for multiple continuous text strings is expected in the future.
  */
 export type Translation = {
     /**

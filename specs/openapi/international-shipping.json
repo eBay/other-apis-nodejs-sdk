@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "EDIS public shipping API",
-    "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This API allows 3rd party developers in the Greater-China area to process package shipping details.",
+    "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This API allows third-party developers in the Greater-China area to process package shipping details.",
     "contact": {
-      "name": "eBay Inc,"
+      "name": "eBay Inc."
     },
     "license": {
       "name": "eBay API License Agreement",
@@ -43,7 +43,7 @@
           {
             "name": "tracking_numbers",
             "in": "query",
-            "description": "This query parameter specifies the tracking number(s) of the package(s) for which to retrieve the actual weight and cost. Tracking numbers are returned when creating packages through the <a href=\"/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage\">createPackage</a> method.<br><br>Up to 200 tracking numbers can be provided.<br><br><span class=\"tablenote\"><b>Note:</b> This query parameter is required if <b>trans_begin_time</b> and <b>trans_end_time</b> is not provided.</span>",
+            "description": "This query parameter specifies the tracking number(s) of the package(s) for which to retrieve the actual weight and cost. Tracking numbers are returned when creating packages through the <a href=\"/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage\">createPackage</a> method.<br><br>Up to 200 tracking numbers can be provided.<br><br><span class=\"tablenote\"><b>Note:</b> This query parameter is required if <b>trans_begin_time</b> and <b>trans_end_time</b> are not provided.</span>",
             "required": false,
             "schema": {
               "type": "string"
@@ -54,7 +54,7 @@
           {
             "name": "trans_begin_time",
             "in": "query",
-            "description": "This query parameter specifies the start time of a transaction in UTC format.<br><br>If the the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters are used, the actual costs of all packages created within this date range are returned.<br><br><span class=\"tablenote\"><b>Note:</b> This query parameter and <b>trans_end_time</b> are required if <b>tracking_numbers</b> is not provided.</span><br><b>Format</b>: <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>",
+            "description": "This query parameter specifies the start time of a transaction in UTC format.<br><br>If the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters are used, the actual costs of all packages created within this date range are returned.<br><br><span class=\"tablenote\"><b>Note:</b> This query parameter and <b>trans_end_time</b> are required if <b>tracking_numbers</b> is not provided.</span><br><b>Format</b>: <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>",
             "required": false,
             "schema": {
               "type": "string"
@@ -65,7 +65,7 @@
           {
             "name": "trans_end_time",
             "in": "query",
-            "description": "This query parameter specifies ending time of a transaction in UTC format.<br><br>If the the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters are used, the actual costs of all packages created within this date range are returned.<br><br><span class=\"tablenote\"><b>Note:</b> This query parameter and <b>trans_start_time</b> are required if <b>tracking_numbers</b> is not provided.</span><br><b>Format</b>: <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>",
+            "description": "This query parameter specifies the ending time of a transaction in UTC format.<br><br>If the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters are used, the actual costs of all packages created within this date range are returned.<br><br><span class=\"tablenote\"><b>Note:</b> This query parameter and <b>trans_start_time</b> are required if <b>tracking_numbers</b> is not provided.</span><br><b>Format</b>: <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>",
             "required": false,
             "schema": {
               "type": "string"
@@ -289,7 +289,7 @@
                 "355002": {
                   "domain": "API_EDIS",
                   "category": "REQUEST",
-                  "description": "Length of street can not be greater than 50. Please revise it."
+                  "description": "Length of street cannot be greater than 50. Please revise it."
                 },
                 "355072": {
                   "domain": "API_EDIS",
@@ -795,7 +795,7 @@
     "/bundle/{bundle_id}": {
       "get": {
         "tags": ["bundle"],
-        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method is used to retrieved information about a specific bundle based on the provided bundle ID value.<br><br>The <b>bundle_id</b> value of the bundle to be retrieved must be input as a path parameter in the request. If the call is successful, information about the bundle is returned, such as its associated consign preference ID and the tracking numbers of each package in the bundle.",
+        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> This method is only available for Greater-China based sellers with an active eDIS account.</p></div><br>This method is used to retrieve information about a specific bundle based on the provided bundle ID value.<br><br>The <b>bundle_id</b> value of the bundle to be retrieved must be input as a path parameter in the request. If the call is successful, information about the bundle is returned, such as its associated consign preference ID and the tracking numbers of each package in the bundle.",
         "operationId": "getBundle",
         "parameters": [
           {
@@ -1631,7 +1631,7 @@
           {
             "name": "tracking_numbers",
             "in": "query",
-            "description": "This query parameter specifies an array of tracking numbers of the packages for which to retrieve shipping labels.<br><br>Tracking numbers are returned when creating packages through the <a href=\"/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage\">createPackage</a> method.<br><br>Up to 200 tracking numbers can be provided. Multiple tracking numbers can be input as individual query parameters.For example,<br><br><code>tracking_numbers=E***********************N&tracking_numbers=E***********************Q</code>",
+            "description": "This query parameter specifies an array of tracking numbers of the packages for which to retrieve shipping labels.<br><br>Tracking numbers are returned when creating packages through the <a href=\"/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage\">createPackage</a> method.<br><br>Up to 200 tracking numbers can be provided. Multiple tracking numbers can be input as individual query parameters. For example,<br><br><code>tracking_numbers=E***********************N&tracking_numbers=E***********************Q</code>",
             "required": true,
             "schema": {
               "type": "string"
@@ -2605,7 +2605,7 @@
                 "355017": {
                   "domain": "API_EDIS",
                   "category": "REQUEST",
-                  "description": "Length of skuId can not be greater than 50. Please revise it."
+                  "description": "Length of skuId cannot be greater than 50. Please revise it."
                 },
                 "355018": {
                   "domain": "API_EDIS",
@@ -3330,7 +3330,7 @@
           },
           "complaintDate": {
             "type": "string",
-            "description": "The date in which the issue associated with the complaint occurred.<br><br><b>Format:</b> <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code> "
+            "description": "The date on which the issue associated with the complaint occurred.<br><br><b>Format:</b> <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code> "
           },
           "complaintReason": {
             "type": "string",
@@ -3342,7 +3342,7 @@
           },
           "preferenceId": {
             "type": "integer",
-            "description": "The unique identifier of the address associated with the complaint.<br><br>This field is required if the complain being filed is associated with a specific address.",
+            "description": "The unique identifier of the address associated with the complaint.<br><br>This field is required if the complaint being filed is associated with a specific address.",
             "format": "int32"
           },
           "remark": {
@@ -3402,7 +3402,7 @@
         "description": "This type specifies information about the newly created package, such as its estimated costs, tracking number, and package ID value."
       },
       "AddressTypeEnum": {
-        "type": "object",
+        "type": "string",
         "description": "This enumerated type defines the type of an address. | - **SHIP_FROM_ADDRESS**: This enum value indicates that the address is a ship-from address. - **RETURN_ADDRESS**: This enum value indicates that the address is a return address.",
         "enum": ["SHIP_FROM_ADDRESS", "RETURN_ADDRESS"]
       },
@@ -3467,7 +3467,7 @@
             "description": "The two-letter ISO 3166 code of the shipping country that an EU AR agent supports."
           }
         },
-        "description": "This type defines the fields that describe a EU AR agents preferences."
+        "description": "This type defines the fields that describe an EU AR agent's preferences."
       },
       "Amount": {
         "type": "object",
@@ -3562,7 +3562,7 @@
         "properties": {
           "base64Str": {
             "type": "string",
-            "description": "The base 64 string value for the bundle label.<br><br>This string value can be converted into a PDF file."
+            "description": "The base64 string value for the bundle label.<br><br>This string value can be converted into a PDF file."
           }
         },
         "description": "This type defines the base64 string value used to download a bundle label PDF file."
@@ -3620,7 +3620,7 @@
           },
           "resultCode": {
             "type": "string",
-            "description": "The result code detailing the results cancelation process.<br><br>For example, a result code of <code>200</code> indicates that the call was a success and the package and tracking number were canceled."
+            "description": "The result code detailing the results of the cancelation process.<br><br>For example, a result code of <code>200</code> indicates that the call was a success and the package and tracking number were canceled."
           }
         },
         "description": "This type indicates the response data returned after canceling multiple packages."
@@ -3660,7 +3660,7 @@
         "description": "This type specifies the package ID, payment cost, tracking number, and last-mile tracking number (if applicable) for the cloned package."
       },
       "ComplaintTypeEnum": {
-        "type": "object",
+        "type": "string",
         "description": "This enumerated type defines the types of complaints supported by the <b>createComplaint</b> method. | - **ABNORMAL_COLLECTION_COMPLAINT**: This enum value indicates that the complaint is being filed for an abnormal collection. This means there was an issue with the carrier collecting the package.<br><br><b>Note</b>: This value is deprecated. Use <b>ABNORMAL_PICKUP_COMPLAINT</b> instead.  - **ABNORMAL_PICKUP_COMPLAINT**: This enum value indicates that the complaint is being filed for an abnormal pickup. This means there was an issue with the carrier collecting the package. - **LOST_PACKAGE_COMPLAINT**: This enum value indicates that the complaint is being filed because a package has been lost in transit.",
         "enum": [
           "ABNORMAL_COLLECTION_COMPLAINT",
@@ -3758,8 +3758,8 @@
         "description": "This type specifies the fields used to create a consign address."
       },
       "ConsignTypeEnum": {
-        "type": "object",
-        "description": "This enumerated type defines the type of consign address. | - **PICK_UP**: This enum value indicates that the consign address is a pickup-from address. - **DROP_OFF**: This enum value indicates that the consign address is a drop-off address. - **FORWARD_DEPLOYMENT**: This enum value indicates that the consign address is a forward deployment address. Confirm with customer service before using this method. - **RDC**: This enum value indicates that the consign address is for seller direct drop-off to a SpeedPACK sorting center. <br><br><b>Note</b>: This value is deprecated. Use <b>RDC_DROP_OFF</b> instead. - **RDC_DROP_OFF**: This enum value indicates that the consign address is for seller direct drop-off to a SpeedPACK sorting center. - **CN_POST_DROP_OFF**: This enum value indicates that the consign address is for seller drop-off to a China Post pickup site. - **CN_POST_PICK_UP**: This enum value indicates that the consign address is for seller request China Post pickup service. - **HK_POST_DROP_OFF**: This enum value indicates that the consign address is for seller drop-off to a Hong Kong Postal office site.",
+        "type": "string",
+        "description": "This enumerated type defines the type of consign address. | - **PICK_UP**: This enum value indicates that the consign address is a pickup-from address. - **DROP_OFF**: This enum value indicates that the consign address is a drop-off address. - **FORWARD_DEPLOYMENT**: This enum value indicates that the consign address is a forward deployment address. Confirm with customer service before using this method. - **RDC**: This enum value indicates that the consign address is for seller direct drop-off to a SpeedPACK sorting center. <br><br><b>Note</b>: This value is deprecated. Use <b>RDC_DROP_OFF</b> instead. - **RDC_DROP_OFF**: This enum value indicates that the consign address is for seller direct drop-off to a SpeedPACK sorting center. - **CN_POST_DROP_OFF**: This enum value indicates that the consign address is for seller drop-off to a China Post pickup site. - **CN_POST_PICK_UP**: This enum value indicates that the consign address is for a seller to request China Post pickup service. - **HK_POST_DROP_OFF**: This enum value indicates that the consign address is for seller drop-off to a Hong Kong Postal office site.",
         "enum": [
           "PICK_UP",
           "DROP_OFF",
@@ -3791,7 +3791,7 @@
         "description": "This type defines the fields that provide information about a CPSC profile."
       },
       "CpscTypeEnum": {
-        "type": "object",
+        "type": "string",
         "description": "This enumerated type defines the type of a CPSC profile. | - **REF_PGA**: This enum value indicates that the CPSC profile type is Reference PGA. - **FULL_PGA**: This enum value indicates that the CPSC profile type is Full PGA.",
         "enum": ["REF_PGA", "FULL_PGA"]
       },
@@ -3871,7 +3871,7 @@
             "description": "The third line, if applicable, of the street address of the address.<br><br><b>Max length</b>: 50 characters"
           },
           "type": {
-            "description": "The address type of the address being created.<br><br><b>Valid values</b>:<ul><li><code>SHIP_FROM_ADDRESS</code></li><li><code>RETURN_ADRESS</code></li></ul>",
+            "description": "The address type of the address being created.<br><br><b>Valid values</b>:<ul><li><code>SHIP_FROM_ADDRESS</code></li><li><code>RETURN_ADDRESS</code></li></ul>",
             "$ref": "#/components/schemas/AddressTypeEnum"
           }
         },
@@ -4011,7 +4011,7 @@
         "description": "This type defines the unique identifier of the newly created consign address."
       },
       "CurrencyCodeEnum": {
-        "type": "object",
+        "type": "string",
         "description": "This enumerated type lists the three-letter <a href=\"https://www.iso.org/iso-4217-currency-codes.html \" title=\"https://www.iso.org \" target=\"_blank\">ISO 4217</a> code representing the supported world currencies. | - **AED**: United Arab Emirates dirham - **AFN**: Afghan afghani - **ALL**: Albanian lek - **AMD**: Armenian dram - **ANG**: Netherlands Antillean guilder - **AOA**: Angolan kwanza - **ARS**: Argentine peso - **AUD**: Australian dollar - **AWG**: Aruban florin - **AZN**: Azerbaijani manat - **BAM**: Bosnia and Herzegovina convertible mark - **BBD**: Barbados dollar - **BDT**: Bangladeshi taka - **BGN**: Bulgarian lev - **BHD**: Bahraini dinar - **BIF**: Burundian franc - **BMD**: Bermudian dollar - **BND**: Brunei dollar - **BOB**: Bolivian Boliviano - **BRL**: Brazilian real - **BSD**: Bahamian dollar - **BTN**: Bhutanese ngultrum - **BWP**: Botswana pula - **BYR**: Belarusian ruble - **BZD**: Belize dollar - **CAD**: Canadian dollar - **CDF**: Congolese franc - **CHF**: Swiss franc - **CLP**: Chilean peso - **CNY**: Chinese yuan renminbi - **COP**: Colombian peso - **CRC**: Costa Rican colon - **CUP**: Cuban peso - **CVE**: Cape Verde escudo - **CZK**: Czech koruna - **DJF**: Djiboutian franc - **DKK**: Danish krone - **DOP**: Dominican peso - **DZD**: Algerian dinar - **EGP**: Egyptian pound - **ERN**: Eritrean nakfa - **ETB**: Ethiopian birr - **EUR**: European Union euro - **FJD**: Fiji dollar - **FKP**: Falkland Islands pound - **GBP**: British pound sterling - **GEL**: Georgian lari - **GHS**: Ghanaian cedi - **GIP**: Gibraltar pound - **GMD**: Gambian dalasi - **GNF**: Guinean franc - **GTQ**: Guatemalan quetzal - **GYD**: Guyanese dollar - **HKD**: Hong Kong dollar - **HNL**: Honduran lempira - **HRK**: Croatian kuna - **HTG**: Haitian gourde - **HUF**: Hungarian forint - **IDR**: Indonesian rupiah - **ILS**: Israeli new shekel - **INR**: Indian rupee - **IQD**: Iraqi dinar - **IRR**: Iranian rial - **ISK**: Icelandic krona - **JMD**: Jamaican dollar - **JOD**: Jordanian dinar - **JPY**: Japanese yen - **KES**: Kenyan shilling - **KGS**: Kyrgyzstani som - **KHR**: Cambodian riel - **KMF**: Comoro franc - **KPW**: North Korean won - **KRW**: South Korean won - **KWD**: Kuwaiti dinar - **KYD**: Cayman Islands dollar - **KZT**: Kazakhstani tenge - **LAK**: Lao kip - **LBP**: Lebanese pound - **LKR**: Sri Lankan rupee - **LRD**: Liberian dollar - **LSL**: Lesotho loti - **LTL**: Lithuanian litas - **LYD**: Libyan dinar - **MAD**: Moroccan dirham - **MDL**: Moldovan leu - **MGA**: Malagasy ariary - **MKD**: Macedonian denar - **MMK**: Myanmar kyat - **MNT**: Mongolian tugrik - **MOP**: Macanese pataca - **MRO**: Mauritanian ouguiya - **MUR**: Mauritian rupee - **MVR**: Maldivian rufiyaa - **MWK**: Malawian kwacha - **MXN**: Mexican peso - **MYR**: Malaysian ringgit - **MZN**: Mozambican metical - **NAD**: Namibian dollar - **NGN**: Nigerian naira - **NIO**: Nicaraguan cordoba oro - **NOK**: Norwegian krone - **NPR**: Nepalese rupee - **NZD**: New Zealand dollar - **OMR**: Omani rial - **PAB**: Panamanian balboa - **PEN**: Peruvian sol - **PGK**: Papua New Guinean kina - **PHP**: Philippine peso - **PKR**: Pakistani rupee - **PLN**: Polish zloty - **PYG**: Paraguayan guarani - **QAR**: Qatari riyal - **RON**: Romanian leu - **RSD**: Serbian dinar - **RUB**: Russian ruble - **RWF**: Rwandan franc - **SAR**: Saudi riyal - **SBD**: Solomon Islands dollar - **SCR**: Seychelles rupee - **SDG**: Sudanese pound - **SEK**: Swedish krona - **SGD**: Singapore dollar - **SHP**: Saint Helena pound - **SLL**: Sierra Leonean leone - **SOS**: Somali shilling - **SRD**: Surinamese dollar - **STD**: Sao Tome and Principe dobra - **SYP**: Syrian pound - **SZL**: Swazi lilangeni - **THB**: Thai baht - **TJS**: Tajikistani somoni - **TMT**: Turkmenistani manat - **TND**: Tunisian dinar - **TOP**: Tongan pa'anga - **TRY**: Turkish lira - **TTD**: Trinidad and Tobago dollar - **TWD**: New Taiwan dollar - **TZS**: Tanzanian shilling - **UAH**: Ukrainian hryvnia - **UGX**: Ugandan shilling - **USD**: United States dollar - **UYU**: Uruguayan peso - **UZS**: Uzbekistani som - **VEF**: Venezuelan bolivar - **VND**: Vietnamese dong - **VUV**: Vanuatu vatu - **WST**: Samoan tala - **XAF**: CFA franc BEAC - **XCD**: East Caribbean dollar - **XOF**: CFA franc BCEAO - **XPF**: CFP franc - **YER**: Yemeni rial - **ZAR**: South African rand - **ZMW**: Zambian kwacha - **ZWL**: Zimbabwean dollar",
         "enum": [
           "AED",
@@ -4288,7 +4288,7 @@
           },
           "parameters": {
             "type": "array",
-            "description": "An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.",
+            "description": "An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.",
             "items": {
               "$ref": "#/components/schemas/ErrorParameter"
             }
@@ -4315,8 +4315,8 @@
         }
       },
       "ExemptionTypeEnum": {
-        "type": "object",
-        "description": "This enumerated type defines the exemption type associated with the CPSC profile. | - **TOY_VINTAGE**: This enum value indicates the exemption option for vintage toys. - **TOY_ANTIQUE**: This enum value indicates the exemption option for antique toys. - **TOY_AGE_LMT**: This enum value indicates the exemption option for toys intended for users over certain age. - **ADULT_PRODUCT_USED**: This enum value indicates the exemption option for used adult products. - **ADULT_APPAREL_SYNTHETIC_OR_WOOL**: This enum value indicates the eemption option for adult apparel with material includes acrylic, modacrylic, nylon, polyamide, olefin, polypropylene, polyester, wool, cashmere, OR polyester. - **ADULT_APPAREL_COTTON_100**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cotton (100%) - **ADULT_APPAREL_COTTON_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cotton Blends (any cotton mix). - **ADULT_APPAREL_RAYON_VISCOSE_100**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Rayon/Viscose (100%). - **ADULT_APPAREL_MODAL**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Modal. - **ADULT_APPAREL_BAMBOO**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Bamboo (rayon type). - **ADULT_APPAREL_LINEN_FLAX**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Linein/Flax. - **ADULT_APPAREL_SILK**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Silk (all forms, 100% silk). - **ADULT_APPAREL_ACETATE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Acetate. - **ADULT_APPAREL_SPANDEX_ELASTANE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Spandex/Elastane (alone). - **ADULT_APPAREL_NYLON_SPANDEX_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Nylon/Spandex blends. - **ADULT_APPAREL_POLYESTER_SPANDEX_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Polyester/Spandex blends. - **ADULT_APPAREL_POLYESTER_RAYON_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Polyester/Rayon blends. - **ADULT_APPAREL_WOOL_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Wool blends (with non-exempt fiber). - **ADULT_APPAREL_CASHMERE_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cashmere blends (with non-exempt fiber). - **ADULT_APPAREL_LINEN_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Linen blends. - **ADULT_APPAREL_MODAL_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Modal blends - **ADULT_APPAREL_SATIN**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Satin (fiber unknown). - **ADULT_APPAREL_CHIFFON**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Chiffon (fiber unknown). - **ADULT_APPAREL_LACE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Lace (fiber unknown) - **ADULT_APPAREL_TULLE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Tulle (fiber unknown). - **ADULT_APPAREL_VOILE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Voile. - **ADULT_APPAREL_ORGANZA**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Organza. - **ADULT_APPAREL_GEORGETTE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Georgette. - **ADULT_APPAREL_CREPE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Crepe. - **ADULT_APPAREL_TWILL**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Twill. - **ADULT_APPAREL_JERSEY**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Jersey. - **ADULT_APPAREL_OXFORD_CLOTH**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Oxford Cloth. - **ADULT_APPAREL_MESH_NET**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Mesh/Net. - **ADULT_APPAREL_GAUZE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Gauze.- **ADULT_APPAREL_CANVAS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Canvas. - **OTHER_ADULT_PRODUCT**: This enum value indicates the exemption option for other Adult Product.",
+        "type": "string",
+        "description": "This enumerated type defines the exemption type associated with the CPSC profile. | - **TOY_VINTAGE**: This enum value indicates the exemption option for vintage toys. - **TOY_ANTIQUE**: This enum value indicates the exemption option for antique toys. - **TOY_AGE_LMT**: This enum value indicates the exemption option for toys intended for users over a certain age. - **ADULT_PRODUCT_USED**: This enum value indicates the exemption option for used adult products. - **ADULT_APPAREL_SYNTHETIC_OR_WOOL**: This enum value indicates the exemption option for adult apparel with material includes acrylic, modacrylic, nylon, polyamide, olefin, polypropylene, polyester, wool, cashmere, OR polyester. - **ADULT_APPAREL_COTTON_100**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cotton (100%) - **ADULT_APPAREL_COTTON_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cotton Blends (any cotton mix). - **ADULT_APPAREL_RAYON_VISCOSE_100**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Rayon/Viscose (100%). - **ADULT_APPAREL_MODAL**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Modal. - **ADULT_APPAREL_BAMBOO**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Bamboo (rayon type). - **ADULT_APPAREL_LINEN_FLAX**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Linen/Flax. - **ADULT_APPAREL_SILK**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Silk (all forms, 100% silk). - **ADULT_APPAREL_ACETATE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Acetate. - **ADULT_APPAREL_SPANDEX_ELASTANE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Spandex/Elastane (alone). - **ADULT_APPAREL_NYLON_SPANDEX_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Nylon/Spandex blends. - **ADULT_APPAREL_POLYESTER_SPANDEX_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Polyester/Spandex blends. - **ADULT_APPAREL_POLYESTER_RAYON_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Polyester/Rayon blends. - **ADULT_APPAREL_WOOL_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Wool blends (with non-exempt fiber). - **ADULT_APPAREL_CASHMERE_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cashmere blends (with non-exempt fiber). - **ADULT_APPAREL_LINEN_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Linen blends. - **ADULT_APPAREL_MODAL_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Modal blends - **ADULT_APPAREL_SATIN**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Satin (fiber unknown). - **ADULT_APPAREL_CHIFFON**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Chiffon (fiber unknown). - **ADULT_APPAREL_LACE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Lace (fiber unknown) - **ADULT_APPAREL_TULLE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Tulle (fiber unknown). - **ADULT_APPAREL_VOILE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Voile. - **ADULT_APPAREL_ORGANZA**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Organza. - **ADULT_APPAREL_GEORGETTE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Georgette. - **ADULT_APPAREL_CREPE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Crepe. - **ADULT_APPAREL_TWILL**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Twill. - **ADULT_APPAREL_JERSEY**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Jersey. - **ADULT_APPAREL_OXFORD_CLOTH**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Oxford Cloth. - **ADULT_APPAREL_MESH_NET**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Mesh/Net. - **ADULT_APPAREL_GAUZE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Gauze. - **ADULT_APPAREL_CANVAS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Canvas. - **OTHER_ADULT_PRODUCT**: This enum value indicates the exemption option for other Adult Product.",
         "enum": [
           "TOY_VINTAGE",
           "TOY_ANTIQUE",
@@ -4471,7 +4471,7 @@
             }
           }
         },
-        "description": "This type defines the list of addresses associated with a eDIS account."
+        "description": "This type defines the list of addresses associated with an eDIS account."
       },
       "GetAddressPreferencesResponses": {
         "type": "object",
@@ -4562,7 +4562,7 @@
           },
           "street3": {
             "type": "string",
-            "description": "The third line of the street address of address.<br><br><span class=\"tablenote\"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>"
+            "description": "The third line of the street address of the address.<br><br><span class=\"tablenote\"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>"
           },
           "type": {
             "description": "The address type of the address.",
@@ -4632,7 +4632,7 @@
             "$ref": "#/components/schemas/GetBatteryQualListResponsesData"
           }
         },
-        "description": "This type defines the response container of the <b>getbatteryQualifications</b> method."
+        "description": "This type defines the response container of the <b>getBatteryQualifications</b> method."
       },
       "GetBatteryQualListResponsesData": {
         "type": "object",
@@ -4729,7 +4729,7 @@
           },
           "profiles": {
             "type": "array",
-            "description": "This array returns information about each CPSC profiles associated with the seller's eDIS account, including the name, identifier, and type of the profile.",
+            "description": "This array returns information about each CPSC profile associated with the seller's eDIS account, including the name, identifier, and type of the profile.",
             "items": {
               "$ref": "#/components/schemas/CpscProfile"
             }
@@ -4878,7 +4878,7 @@
         "properties": {
           "base64Str": {
             "type": "string",
-            "description": "The base 64 string value for a handover sheet. This string can be converted to a PDF file once it has been retrieved."
+            "description": "The base64 string value for a handover sheet. This string can be converted to a PDF file once it has been retrieved."
           }
         },
         "description": "This type specifies the base64 string value for a handover sheet."
@@ -4936,7 +4936,7 @@
         "properties": {
           "base64Str": {
             "type": "string",
-            "description": "The base 64 string value for a shipping label.<br><br>This string value can be converted to a PDF file."
+            "description": "The base64 string value for a shipping label.<br><br>This string value can be converted to a PDF file."
           },
           "message": {
             "type": "string",
@@ -5165,7 +5165,7 @@
           },
           "eventTime": {
             "type": "string",
-            "description": "This timestamp the time and date the tracking event occurred."
+            "description": "This timestamp indicates the time and date the tracking event occurred."
           },
           "province": {
             "type": "string",
@@ -5342,7 +5342,7 @@
           },
           "paymentDate": {
             "type": "string",
-            "description": "The date and time that the payment was received by the seller. This timestamp is returned in ISO 8601 format, which uses the 24-hour Universal Coordinated Time (UTC) clock."
+            "description": "The date and time that the payment was received by the seller. This timestamp is returned in ISO 8601 format, which uses the 24-hour Coordinated Universal Time (UTC) clock."
           },
           "payPalEmail": {
             "type": "string",
@@ -5387,7 +5387,7 @@
         "description": "This type defines item information for items in a package."
       },
       "LiBatteryTypeEnum": {
-        "type": "object",
+        "type": "string",
         "description": "This enumerated type defines the type of a battery. | - **NO_BATTERY**: This enum value indicates that there is no battery in the package. - **LITHIUM_ION_BATTERY_PACKED_WITH_EQUIPMENT**: This enum value indicates the battery is a lithium ion battery, and is packaged separately from the product. - **LITHIUM_ION_BATTERY_CONTAINED_IN_EQUIPMENT**: This enum value indicates that the battery is a lithium ion battery, and is shipped already installed in the product - **LITHIUM_METAL_BATTERY_PACKED_WITH_EQUIPMENT**: This enum value indicates that the battery is a lithium metal battery, and is packaged separately from the product. - **LITHIUM_METAL_BATTERY_CONTAINED_IN_EQUIPMENT**: This enum value indicates that the battery is a lithium metal battery, and is shipped already installed in the product. - **DRY_PACKED_WITH_EQUIPMENT**: This enum value indicates that the battery is dry packed with equipment. <br><br><b>Note</b>: This value is deprecated. Use <b>DRY_BATTERY_PACKED_WITH_EQUIPMENT</b> instead. - **DRY_BATTERY_PACKED_WITH_EQUIPMENT**: This enum value indicates that the battery is dry packed with equipment. - **SPECIAL_GOODS_WITH_NO_BATTERY**: This enum value indicates there are special goods with no batteries in the package.",
         "enum": [
           "NO_BATTERY",
@@ -5467,7 +5467,7 @@
             "description": "The unique identifier of the shipping service being used for the package.<br><br>This value can be retrieved using the <a href=\"/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-services-getservices\">getServices</a> method."
           },
           "shipToAddress": {
-            "description": "This container specifies the address details of the address ship-to address.",
+            "description": "This container specifies the address details of the ship-to address.",
             "$ref": "#/components/schemas/ShipToAddressRequestData"
           },
           "specialServiceDetail": {
@@ -5482,7 +5482,7 @@
         "description": "This type is used to specify the package information needed to create a package."
       },
       "PackageStatusEnum": {
-        "type": "object",
+        "type": "string",
         "description": "This enumerated type defines the supported package status possible for a package. | - **DECLARED_FAILED**: This enum value indicates the declaration of the package failed. <br><br><b>Note</b>: This value is deprecated. Use <b>PREDECLARATION_FAILED</b> instead. - **PREDECLARATION_FAILED**: This enum value indicates the declaration of the package failed. - **PACKAGE_INFO_LACK**: This enum value indicates the package is lacking required information for shipping. <br><br><b>Note</b>: This value is deprecated. Use <b>INCOMPLETE_PACKAGE_INFO</b> instead. - **INCOMPLETE_PACKAGE_INFO**: This enum value indicates the package is lacking required information for shipping. - **NO_USEFUL_SHIPPING**: This enum value indicates that the package did not pair with any valid shipping service. <br><br><b>Note</b>: This value is deprecated. Use <b>NO_AVAILABLE_SHIPPING</b> instead. - **NO_AVAILABLE_SHIPPING**: This enum value indicates that the package did not pair with any valid shipping service. - **SELECTED_SHIPPING**: This enum value indicates the package has selected shipping. <br><br><b>Note</b>: This value is deprecated. Use <b>PENDING_SHIPPING_SELECTION</b> instead. - **PENDING_SHIPPING_SELECTION**: This enum value indicates the package has selected shipping. - **APPLIED_TRACKING_CODE**: This enum value indicates the package has applied the tracking code. <br><br><b>Note</b>: This value is deprecated. Use <b>PENDING_TRACKING_NUMBER</b> instead. - **PENDING_TRACKING_NUMBER**: This enum value indicates the package has applied the tracking code. - **TO_BE_SHIPPED**: This enum value indicates that the package is waiting to be shipped. <br><br><b>Note</b>: This value is deprecated. Use <b>PENDING_CONFIRM</b> instead. - **PENDING_CONFIRM**: This enum value indicates that the package is waiting to be shipped. - **TO_BE_RECEIVED**: This enum value indicates that the package is waiting to be received. <br><br><b>Note</b>: This value is deprecated. Use <b>AWAITING_PICKUP</b> instead. - **AWAITING_PICKUP**: This enum value indicates that the package is waiting to be received. - **DELIVERED**: This enum value indicates that the package has been delivered. - **ON_SHIPPING**: This enum value indicates the package is in transit. <br><br><b>Note</b>: This value is deprecated. Use <b>IN_TRANSIT</b> instead. - **IN_TRANSIT**: This enum value indicates the package is in transit. - **DELETED**: This enum value indicates that the package has been deleted. - **SHIPPED_ERROR**: This enum value indicates that there was an error when shipping the package. <br><br><b>Note</b>: This value is deprecated. Use <b>SHIPPING_EXCEPTION</b> instead. - **SHIPPING_EXCEPTION**: This enum value indicates that there was an error when shipping the package. - **DELIVERY_ERROR**: This enum value indicates that there was an error when delivering the package. <br><br><b>Note</b>: This value is deprecated. Use <b>DELIVERY_FAILED</b> instead. - **DELIVERY_FAILED**: This enum value indicates that there was an error when delivering the package. - **RETURNED**: This enum value indicates that the package has been returned. - **EXCEPTION**: This enum value indicates that the package has a shipping exception. - **FDCVALIDATIONFAILED**: This enum value indicates that FDC validation has failed for the package. <br><br><b>Note</b>: This value is deprecated. Use <b>FDC_VALIDATION_FAILED</b> instead. - **FDC_VALIDATION_FAILED**: This enum value indicates that FDC validation has failed for the package. - **FDCVALIDATIONINPROGRESS**: This enum value indicates that FDC validation is in progress for the package. <br><br><b>Note</b>: This value is deprecated. Use <b>FDC_VALIDATION_IN_PROGRESS</b> instead. - **FDC_VALIDATION_IN_PROGRESS**: This enum value indicates that FDC validation is in progress for the package. - **DELIVERY_EXCEPTION**: This enum value indicates that the package has a delivery exception.",
         "enum": [
           "DECLARED_FAILED",
@@ -5517,7 +5517,7 @@
         ]
       },
       "PickUpTimeTypeEnum": {
-        "type": "object",
+        "type": "string",
         "description": "This enumerated type defines the pickup time window associated with a pickup-from address. | - **TIME_14_16**: This enum value indicates that the pickup window for the consign address is between 14:00 and 16:00. - **TIME_16_18**: This enum value indicates that the pickup window for the consign address is between 16:00 and 18:00. ",
         "enum": ["TIME_14_16", "TIME_16_18"]
       },
@@ -5558,7 +5558,7 @@
           },
           "province": {
             "type": "string",
-            "description": "The province code of the the pickup address.<br><br>See <a href=\"https://www.edisebay.com/open/development-guide-detail?id=36\" target=\"_blank\">eDIS Address Code Reference Data</a> for valid province codes."
+            "description": "The province code of the pickup address.<br><br>See <a href=\"https://www.edisebay.com/open/development-guide-detail?id=36\" target=\"_blank\">eDIS Address Code Reference Data</a> for valid province codes."
           },
           "street1": {
             "type": "string",
@@ -5667,13 +5667,13 @@
           },
           "directions": {
             "type": "array",
-            "description": "This array lists includes all Ship From/Ship To combinations that the service supports. It also includes the type of batteries that may be shipping using the shipping service.",
+            "description": "This array includes all Ship From/Ship To combinations that the service supports. It also includes the type of batteries that may be shipped using the shipping service.",
             "items": {
               "$ref": "#/components/schemas/DirectionsResponses"
             }
           },
           "incoterm": {
-            "description": "The incoterm information associated with the the shipping service.<br><br><b>Supported values</b>:<ul><li><code>DDP</code></li><li><code>DDU</code></li></ul>",
+            "description": "The incoterm information associated with the shipping service.<br><br><b>Supported values</b>:<ul><li><code>DDP</code></li><li><code>DDU</code></li></ul>",
             "$ref": "#/components/schemas/IncotermEnum"
           },
           "maxLength": {
@@ -5706,7 +5706,7 @@
           },
           "shippingServiceId": {
             "type": "string",
-            "description": "The unique identifier of the shipping service being retrieved.<br><br>This value can be input in the <a href=\"/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage.packageinforequest.shippingserviceid\">shippingServiceId</a> field when creating a package through the the <b>createPackage</b> method."
+            "description": "The unique identifier of the shipping service being retrieved.<br><br>This value can be input in the <a href=\"/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage.packageinforequest.shippingserviceid\">shippingServiceId</a> field when creating a package through the <b>createPackage</b> method."
           }
         },
         "description": "This type specifies the shipping service information."
@@ -5724,7 +5724,7 @@
           },
           "contact": {
             "type": "string",
-            "description": "The name of the contact person associated with the the ship-to address."
+            "description": "The name of the contact person associated with the ship-to address."
           },
           "countryCode": {
             "type": "string",
@@ -5897,7 +5897,7 @@
           },
           "tariffCode": {
             "type": "string",
-            "description": "The Harmonized System code for custom declaration. This value declares the category of the item.."
+            "description": "The Harmonized System code for customs declaration. This value declares the category of the item."
           },
           "weight": {
             "type": "number",

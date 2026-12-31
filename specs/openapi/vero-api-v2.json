@@ -506,7 +506,7 @@
     "/vero_report/{vero_report_id}": {
       "get": {
         "tags": ["vero_report"],
-        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> You must be a member of the Verified Rights Owner (VeRO) Program to use this call.</p></div><br>This method retrieves status information about a VeRO report you have submitted to eBay for copyright, trademark, or other intellectual property rights infringement.<br><br>The <b>vero_report_id</b> path parameter is used to specify the eBay report for which to retrieve status information.",
+        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> You must be a member of the Verified Rights Owner (VeRO) Program to use this call.</p></div><br>This method retrieves status information about a VeRO report you have submitted to eBay for copyright, trademark, or other intellectual property rights infringement.<br><br>The <b>vero_report_id</b> path parameter is used to specify the eBay report for which to retrieve status information.<br><br><span class=\"tablenote\"><b>Note:</b> Starting Jan 30, 2027 status for <b>listing</b> reports submitted will only be available through the <a href=\"https://vero.corp.ebay.com\" target=\"_blank\">VeRO Portal</a>, not through this API. Status for earlier listing reports and other report types will remain available through this API.</span>",
         "operationId": "getVeroReport",
         "parameters": [
           {
@@ -622,7 +622,7 @@
       "get": {
         "tags": ["vero_report_items"],
         "summary": "Retrieves status for VeRO infringement reports by item and date range.",
-        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> You must be a member of the Verified Rights Owner (VeRO) Program to use this call.</p></div><br>This method can be used to retrieve status information about one or more VeRO reported items you have submitted.<br><br>Without the use of any query parameters, the default behavior of this method is to return the status of all VeRO reported items submitted by the seller during the last two years. Use the <b>item_id</b> query parameter to see a specific reported item, and use the <b>filter</b> query to retrieve the status of reported items submitted within a specific date range. Pagination is also available to limit the number of reported items that are retrieved per page of data.",
+        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> You must be a member of the Verified Rights Owner (VeRO) Program to use this call.</p></div><br>This method can be used to retrieve status information about one or more VeRO reported items you have submitted.<br><br>Without the use of any query parameters, the default behavior of this method is to return the status of all VeRO reported items submitted by the seller during the last two years. Use the <b>item_id</b> query parameter to see a specific reported item, and use the <b>filter</b> query to retrieve the status of reported items submitted within a specific date range. Pagination is also available to limit the number of reported items that are retrieved per page of data.<br><br><span class=\"tablenote\"><b>Note:</b> Starting Jan 30, 2027 status for <b>listing</b> reports submitted will only be available through the <a href=\"https://vero.corp.ebay.com\" target=\"_blank\">VeRO Portal</a>, not through this API. Status for earlier listing reports and other report types will remain available through this API.</span>",
         "operationId": "getVeroReportItems",
         "parameters": [
           {
@@ -997,12 +997,14 @@
           },
           "reporterId": {
             "type": "string",
-            "description": "The unique identifier associated with the reporter's VeRO account.<br><br>This value is the username assigned to the rights owner or authorized representative submitting the report. This identifier is used to authenticate the submission and associate it with the correct VeRO account.",
+            "description": "The VeRO Portal username of the reporter submitting the report. This is the username (an email address) the reporter uses to log in to the VeRO Portal.<br><br>The reporter must be an active, approved VeRO Portal user with API reporting enabled and authorized for the <b>rightsOwnerId</b>. This field identifies the reporter; it does not replace OAuth authentication.",
+            "examples": ["jane.doe@example.com"],
             "maxLength": 128
           },
           "rightsOwnerId": {
             "type": "string",
-            "description": "The unique identifier assigned to a Rights Owner within the VeRO Portal.<br><br> This ID identifies the Rights Owner whose intellectual property rights are the subject of the report. Reporters submitting on behalf of a Rights Owner, including authorized representatives and third-party agents, must provide the correct Rights Owner ID. The Rights Owner ID can be found in the VeRO Portal.",
+            "description": "The API Rights Owner ID of the rights owner whose intellectual property is the subject of the report, in the form <code>A-</code> followed by 9 digits.<br><br>In the VeRO Portal, go to Settings &gt; Relationship to find the API Rights Owner ID for each rights owner you are authorized to report for.<br><br>Agents and third-party reporters must send the ID of the rights owner they are reporting for, not their own. A reporter can be authorized for more than one rights owner, and each <b>reporterId</b> and <b>rightsOwnerId</b> pair is checked for authorization.",
+            "examples": ["A-000123456"],
             "maxLength": 128
           },
           "contactEmail": {

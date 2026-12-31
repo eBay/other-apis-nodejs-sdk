@@ -159,11 +159,11 @@ export type ReportVeroViolationRequest = {
      */
     reportType: ReportTypeEnum;
     /**
-     * The unique identifier associated with the reporter's VeRO account.<br><br>This value is the username assigned to the rights owner or authorized representative submitting the report. This identifier is used to authenticate the submission and associate it with the correct VeRO account.
+     * The VeRO Portal username of the reporter submitting the report. This is the username (an email address) the reporter uses to log in to the VeRO Portal.<br><br>The reporter must be an active, approved VeRO Portal user with API reporting enabled and authorized for the <b>rightsOwnerId</b>. This field identifies the reporter; it does not replace OAuth authentication.
      */
     reporterId: string;
     /**
-     * The unique identifier assigned to a Rights Owner within the VeRO Portal.<br><br> This ID identifies the Rights Owner whose intellectual property rights are the subject of the report. Reporters submitting on behalf of a Rights Owner, including authorized representatives and third-party agents, must provide the correct Rights Owner ID. The Rights Owner ID can be found in the VeRO Portal.
+     * The API Rights Owner ID of the rights owner whose intellectual property is the subject of the report, in the form <code>A-</code> followed by 9 digits.<br><br>In the VeRO Portal, go to Settings &gt; Relationship to find the API Rights Owner ID for each rights owner you are authorized to report for.<br><br>Agents and third-party reporters must send the ID of the rights owner they are reporting for, not their own. A reporter can be authorized for more than one rights owner, and each <b>reporterId</b> and <b>rightsOwnerId</b> pair is checked for authorization.
      */
     rightsOwnerId: string;
     /**
