@@ -55,8 +55,9 @@ sequenceDiagram
 ```
 
 1. **Generate cases.** For each REST operation, use the lowest 2xx response;
-   `--errors` adds the lowest declared 4xx. Each GraphQL operation yields one
-   fixture used twice: once through the typed wrapper and once through
+   `--errors` adds the lowest declared 4xx. Each GraphQL operation yields a
+   fixture for each reachable outer union member branch (one if there are no
+   such unions), used twice: once through the typed wrapper and once through
    `executeRawUnsafe`.
 2. **Serve and record.** The mock selects a fixture by `X-Contract-Case-Id`
    and records the request. Unknown or duplicate IDs receive 500.
