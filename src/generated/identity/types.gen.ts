@@ -40,7 +40,7 @@ export type Address = {
      */
     city?: string;
     /**
-     * The two-letter <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> standard of the country of the address.
+     * The two-letter <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> standard code of the country of the address.
      */
     country?: CountryCodeEnum;
     /**
@@ -210,7 +210,7 @@ export type MarketplaceIdEnum = 'EBAY_AT' | 'EBAY_AU' | 'EBAY_BE' | 'EBAY_CA' | 
  */
 export type Phone = {
     /**
-     * The two-letter <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> standard of the country to which the phone number belongs.
+     * The two-letter <a href="https://www.iso.org/iso-3166-country-codes.html">ISO 3166</a> standard code of the country to which the phone number belongs.
      */
     countryCode?: string;
     /**

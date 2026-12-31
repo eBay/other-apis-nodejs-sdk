@@ -37,7 +37,7 @@ export type AddComplaintRequestData = {
      */
     affectedPackages?: Array<string>;
     /**
-     * The date in which the issue associated with the complaint occurred.<br><br><b>Format:</b> <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>
+     * The date on which the issue associated with the complaint occurred.<br><br><b>Format:</b> <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>
      */
     complaintDate: string;
     /**
@@ -49,7 +49,7 @@ export type AddComplaintRequestData = {
      */
     complaintType: ComplaintTypeEnum;
     /**
-     * The unique identifier of the address associated with the complaint.<br><br>This field is required if the complain being filed is associated with a specific address.
+     * The unique identifier of the address associated with the complaint.<br><br>This field is required if the complaint being filed is associated with a specific address.
      */
     preferenceId?: number;
     /**
@@ -154,7 +154,7 @@ export type AgentModelResponses = {
 };
 
 /**
- * This type defines the fields that describe a EU AR agents preferences.
+ * This type defines the fields that describe an EU AR agent's preferences.
  */
 export type AgentPreferenceListResponse = {
     /**
@@ -246,7 +246,7 @@ export type BundleLabelResponse = {
  */
 export type BundleLabelResponseData = {
     /**
-     * The base 64 string value for the bundle label.<br><br>This string value can be converted into a PDF file.
+     * The base64 string value for the bundle label.<br><br>This string value can be converted into a PDF file.
      */
     base64Str: string;
 };
@@ -294,7 +294,7 @@ export type CancelPackagesResponsesData = {
      */
     packageId: string;
     /**
-     * The result code detailing the results cancelation process.<br><br>For example, a result code of <code>200</code> indicates that the call was a success and the package and tracking number were canceled.
+     * The result code detailing the results of the cancelation process.<br><br>For example, a result code of <code>200</code> indicates that the call was a success and the package and tracking number were canceled.
      */
     resultCode: string;
 };
@@ -415,7 +415,7 @@ export type ConsignPreferenceInfoResponses = {
 };
 
 /**
- * This enumerated type defines the type of consign address. | - **PICK_UP**: This enum value indicates that the consign address is a pickup-from address. - **DROP_OFF**: This enum value indicates that the consign address is a drop-off address. - **FORWARD_DEPLOYMENT**: This enum value indicates that the consign address is a forward deployment address. Confirm with customer service before using this method. - **RDC**: This enum value indicates that the consign address is for seller direct drop-off to a SpeedPACK sorting center. <br><br><b>Note</b>: This value is deprecated. Use <b>RDC_DROP_OFF</b> instead. - **RDC_DROP_OFF**: This enum value indicates that the consign address is for seller direct drop-off to a SpeedPACK sorting center. - **CN_POST_DROP_OFF**: This enum value indicates that the consign address is for seller drop-off to a China Post pickup site. - **CN_POST_PICK_UP**: This enum value indicates that the consign address is for seller request China Post pickup service. - **HK_POST_DROP_OFF**: This enum value indicates that the consign address is for seller drop-off to a Hong Kong Postal office site.
+ * This enumerated type defines the type of consign address. | - **PICK_UP**: This enum value indicates that the consign address is a pickup-from address. - **DROP_OFF**: This enum value indicates that the consign address is a drop-off address. - **FORWARD_DEPLOYMENT**: This enum value indicates that the consign address is a forward deployment address. Confirm with customer service before using this method. - **RDC**: This enum value indicates that the consign address is for seller direct drop-off to a SpeedPACK sorting center. <br><br><b>Note</b>: This value is deprecated. Use <b>RDC_DROP_OFF</b> instead. - **RDC_DROP_OFF**: This enum value indicates that the consign address is for seller direct drop-off to a SpeedPACK sorting center. - **CN_POST_DROP_OFF**: This enum value indicates that the consign address is for seller drop-off to a China Post pickup site. - **CN_POST_PICK_UP**: This enum value indicates that the consign address is for a seller to request China Post pickup service. - **HK_POST_DROP_OFF**: This enum value indicates that the consign address is for seller drop-off to a Hong Kong Postal office site.
  */
 export type ConsignTypeEnum = 'PICK_UP' | 'DROP_OFF' | 'FORWARD_DEPLOYMENT' | 'RDC' | 'RDC_DROP_OFF' | 'CN_POST_DROP_OFF' | 'CN_POST_PICK_UP' | 'HK_POST_DROP_OFF';
 
@@ -505,7 +505,7 @@ export type CreateAddressPreferenceRequestData = {
      */
     street3?: string;
     /**
-     * The address type of the address being created.<br><br><b>Valid values</b>:<ul><li><code>SHIP_FROM_ADDRESS</code></li><li><code>RETURN_ADRESS</code></li></ul>
+     * The address type of the address being created.<br><br><b>Valid values</b>:<ul><li><code>SHIP_FROM_ADDRESS</code></li><li><code>RETURN_ADDRESS</code></li></ul>
      */
     type: AddressTypeEnum;
 };
@@ -734,7 +734,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -758,7 +758,7 @@ export type ErrorParameter = {
 };
 
 /**
- * This enumerated type defines the exemption type associated with the CPSC profile. | - **TOY_VINTAGE**: This enum value indicates the exemption option for vintage toys. - **TOY_ANTIQUE**: This enum value indicates the exemption option for antique toys. - **TOY_AGE_LMT**: This enum value indicates the exemption option for toys intended for users over certain age. - **ADULT_PRODUCT_USED**: This enum value indicates the exemption option for used adult products. - **ADULT_APPAREL_SYNTHETIC_OR_WOOL**: This enum value indicates the eemption option for adult apparel with material includes acrylic, modacrylic, nylon, polyamide, olefin, polypropylene, polyester, wool, cashmere, OR polyester. - **ADULT_APPAREL_COTTON_100**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cotton (100%) - **ADULT_APPAREL_COTTON_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cotton Blends (any cotton mix). - **ADULT_APPAREL_RAYON_VISCOSE_100**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Rayon/Viscose (100%). - **ADULT_APPAREL_MODAL**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Modal. - **ADULT_APPAREL_BAMBOO**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Bamboo (rayon type). - **ADULT_APPAREL_LINEN_FLAX**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Linein/Flax. - **ADULT_APPAREL_SILK**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Silk (all forms, 100% silk). - **ADULT_APPAREL_ACETATE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Acetate. - **ADULT_APPAREL_SPANDEX_ELASTANE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Spandex/Elastane (alone). - **ADULT_APPAREL_NYLON_SPANDEX_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Nylon/Spandex blends. - **ADULT_APPAREL_POLYESTER_SPANDEX_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Polyester/Spandex blends. - **ADULT_APPAREL_POLYESTER_RAYON_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Polyester/Rayon blends. - **ADULT_APPAREL_WOOL_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Wool blends (with non-exempt fiber). - **ADULT_APPAREL_CASHMERE_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cashmere blends (with non-exempt fiber). - **ADULT_APPAREL_LINEN_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Linen blends. - **ADULT_APPAREL_MODAL_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Modal blends - **ADULT_APPAREL_SATIN**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Satin (fiber unknown). - **ADULT_APPAREL_CHIFFON**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Chiffon (fiber unknown). - **ADULT_APPAREL_LACE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Lace (fiber unknown) - **ADULT_APPAREL_TULLE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Tulle (fiber unknown). - **ADULT_APPAREL_VOILE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Voile. - **ADULT_APPAREL_ORGANZA**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Organza. - **ADULT_APPAREL_GEORGETTE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Georgette. - **ADULT_APPAREL_CREPE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Crepe. - **ADULT_APPAREL_TWILL**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Twill. - **ADULT_APPAREL_JERSEY**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Jersey. - **ADULT_APPAREL_OXFORD_CLOTH**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Oxford Cloth. - **ADULT_APPAREL_MESH_NET**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Mesh/Net. - **ADULT_APPAREL_GAUZE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Gauze.- **ADULT_APPAREL_CANVAS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Canvas. - **OTHER_ADULT_PRODUCT**: This enum value indicates the exemption option for other Adult Product.
+ * This enumerated type defines the exemption type associated with the CPSC profile. | - **TOY_VINTAGE**: This enum value indicates the exemption option for vintage toys. - **TOY_ANTIQUE**: This enum value indicates the exemption option for antique toys. - **TOY_AGE_LMT**: This enum value indicates the exemption option for toys intended for users over a certain age. - **ADULT_PRODUCT_USED**: This enum value indicates the exemption option for used adult products. - **ADULT_APPAREL_SYNTHETIC_OR_WOOL**: This enum value indicates the exemption option for adult apparel with material includes acrylic, modacrylic, nylon, polyamide, olefin, polypropylene, polyester, wool, cashmere, OR polyester. - **ADULT_APPAREL_COTTON_100**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cotton (100%) - **ADULT_APPAREL_COTTON_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cotton Blends (any cotton mix). - **ADULT_APPAREL_RAYON_VISCOSE_100**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Rayon/Viscose (100%). - **ADULT_APPAREL_MODAL**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Modal. - **ADULT_APPAREL_BAMBOO**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Bamboo (rayon type). - **ADULT_APPAREL_LINEN_FLAX**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Linen/Flax. - **ADULT_APPAREL_SILK**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Silk (all forms, 100% silk). - **ADULT_APPAREL_ACETATE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Acetate. - **ADULT_APPAREL_SPANDEX_ELASTANE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Spandex/Elastane (alone). - **ADULT_APPAREL_NYLON_SPANDEX_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Nylon/Spandex blends. - **ADULT_APPAREL_POLYESTER_SPANDEX_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Polyester/Spandex blends. - **ADULT_APPAREL_POLYESTER_RAYON_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Polyester/Rayon blends. - **ADULT_APPAREL_WOOL_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Wool blends (with non-exempt fiber). - **ADULT_APPAREL_CASHMERE_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Cashmere blends (with non-exempt fiber). - **ADULT_APPAREL_LINEN_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Linen blends. - **ADULT_APPAREL_MODAL_BLENDS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Modal blends - **ADULT_APPAREL_SATIN**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Satin (fiber unknown). - **ADULT_APPAREL_CHIFFON**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Chiffon (fiber unknown). - **ADULT_APPAREL_LACE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Lace (fiber unknown) - **ADULT_APPAREL_TULLE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Tulle (fiber unknown). - **ADULT_APPAREL_VOILE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Voile. - **ADULT_APPAREL_ORGANZA**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Organza. - **ADULT_APPAREL_GEORGETTE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Georgette. - **ADULT_APPAREL_CREPE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Crepe. - **ADULT_APPAREL_TWILL**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Twill. - **ADULT_APPAREL_JERSEY**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Jersey. - **ADULT_APPAREL_OXFORD_CLOTH**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Oxford Cloth. - **ADULT_APPAREL_MESH_NET**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Mesh/Net. - **ADULT_APPAREL_GAUZE**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Gauze. - **ADULT_APPAREL_CANVAS**: This enum value indicates the exemption option for adult apparel with fabric weight >=2.6oz/yard AND fabric type is Canvas. - **OTHER_ADULT_PRODUCT**: This enum value indicates the exemption option for other Adult Product.
  */
 export type ExemptionTypeEnum = 'TOY_VINTAGE' | 'TOY_ANTIQUE' | 'TOY_AGE_LMT' | 'ADULT_PRODUCT_USED' | 'ADULT_APPAREL_SYNTHETIC_OR_WOOL' | 'ADULT_APPAREL_COTTON_100' | 'ADULT_APPAREL_COTTON_BLENDS' | 'ADULT_APPAREL_RAYON_VISCOSE_100' | 'ADULT_APPAREL_MODAL' | 'ADULT_APPAREL_BAMBOO' | 'ADULT_APPAREL_LINEN_FLAX' | 'ADULT_APPAREL_SILK' | 'ADULT_APPAREL_ACETATE' | 'ADULT_APPAREL_SPANDEX_ELASTANE' | 'ADULT_APPAREL_NYLON_SPANDEX_BLENDS' | 'ADULT_APPAREL_POLYESTER_SPANDEX_BLENDS' | 'ADULT_APPAREL_POLYESTER_RAYON_BLENDS' | 'ADULT_APPAREL_WOOL_BLENDS' | 'ADULT_APPAREL_CASHMERE_BLENDS' | 'ADULT_APPAREL_LINEN_BLENDS' | 'ADULT_APPAREL_MODAL_BLENDS' | 'ADULT_APPAREL_SATIN' | 'ADULT_APPAREL_CHIFFON' | 'ADULT_APPAREL_LACE' | 'ADULT_APPAREL_TULLE' | 'ADULT_APPAREL_VOILE' | 'ADULT_APPAREL_ORGANZA' | 'ADULT_APPAREL_GEORGETTE' | 'ADULT_APPAREL_CREPE' | 'ADULT_APPAREL_TWILL' | 'ADULT_APPAREL_JERSEY' | 'ADULT_APPAREL_OXFORD_CLOTH' | 'ADULT_APPAREL_MESH_NET' | 'ADULT_APPAREL_GAUZE' | 'ADULT_APPAREL_CANVAS' | 'OTHER_ADULT_PRODUCT';
 
@@ -847,7 +847,7 @@ export type GetAddressPreferenceListResponses = {
 };
 
 /**
- * This type defines the list of addresses associated with a eDIS account.
+ * This type defines the list of addresses associated with an eDIS account.
  */
 export type GetAddressPreferenceListResponsesData = {
     /**
@@ -925,7 +925,7 @@ export type GetAddressPreferencesResponses = {
      */
     street2: string;
     /**
-     * The third line of the street address of address.<br><br><span class="tablenote"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>
+     * The third line of the street address of the address.<br><br><span class="tablenote"><b>Note:</b> This field is always returned, but will show as null or have an empty value if not defined/applicable.</span>
      */
     street3: string;
     /**
@@ -979,7 +979,7 @@ export type GetAgentListResponsesData = {
 };
 
 /**
- * This type defines the response container of the <b>getbatteryQualifications</b> method.
+ * This type defines the response container of the <b>getBatteryQualifications</b> method.
  */
 export type GetBatteryQualListResponses = {
     /**
@@ -1067,7 +1067,7 @@ export type GetCpscProfilesResponse = {
      */
     prev?: string;
     /**
-     * This array returns information about each CPSC profiles associated with the seller's eDIS account, including the name, identifier, and type of the profile.
+     * This array returns information about each CPSC profile associated with the seller's eDIS account, including the name, identifier, and type of the profile.
      */
     profiles?: Array<CpscProfile>;
     /**
@@ -1189,7 +1189,7 @@ export type GetHandoverSheetResponses = {
  */
 export type GetHandoverSheetResponsesData = {
     /**
-     * The base 64 string value for a handover sheet. This string can be converted to a PDF file once it has been retrieved.
+     * The base64 string value for a handover sheet. This string can be converted to a PDF file once it has been retrieved.
      */
     base64Str: string;
 };
@@ -1237,7 +1237,7 @@ export type GetLabelListResponses = {
  */
 export type GetLabelListResponsesData = {
     /**
-     * The base 64 string value for a shipping label.<br><br>This string value can be converted to a PDF file.
+     * The base64 string value for a shipping label.<br><br>This string value can be converted to a PDF file.
      */
     base64Str: string;
     /**
@@ -1425,7 +1425,7 @@ export type GetTrackingDetailResponsesData = {
      */
     eventPostalCode: string;
     /**
-     * This timestamp the time and date the tracking event occurred.
+     * This timestamp indicates the time and date the tracking event occurred.
      */
     eventTime: string;
     /**
@@ -1586,7 +1586,7 @@ export type ItemResponses = {
      */
     orderLineItem?: string;
     /**
-     * The date and time that the payment was received by the seller. This timestamp is returned in ISO 8601 format, which uses the 24-hour Universal Coordinated Time (UTC) clock.
+     * The date and time that the payment was received by the seller. This timestamp is returned in ISO 8601 format, which uses the 24-hour Coordinated Universal Time (UTC) clock.
      */
     paymentDate: string;
     /**
@@ -1685,7 +1685,7 @@ export type PackageInfoRequest = {
      */
     shippingServiceId: string;
     /**
-     * This container specifies the address details of the address ship-to address.
+     * This container specifies the address details of the ship-to address.
      */
     shipToAddress: ShipToAddressRequestData;
     /**
@@ -1745,7 +1745,7 @@ export type PickupAddressRequestData = {
      */
     postcode?: string;
     /**
-     * The province code of the the pickup address.<br><br>See <a href="https://www.edisebay.com/open/development-guide-detail?id=36" target="_blank">eDIS Address Code Reference Data</a> for valid province codes.
+     * The province code of the pickup address.<br><br>See <a href="https://www.edisebay.com/open/development-guide-detail?id=36" target="_blank">eDIS Address Code Reference Data</a> for valid province codes.
      */
     province?: string;
     /**
@@ -1853,11 +1853,11 @@ export type ServiceInfoResponses = {
      */
     descriptionZh?: string;
     /**
-     * This array lists includes all Ship From/Ship To combinations that the service supports. It also includes the type of batteries that may be shipping using the shipping service.
+     * This array includes all Ship From/Ship To combinations that the service supports. It also includes the type of batteries that may be shipped using the shipping service.
      */
     directions?: Array<DirectionsResponses>;
     /**
-     * The incoterm information associated with the the shipping service.<br><br><b>Supported values</b>:<ul><li><code>DDP</code></li><li><code>DDU</code></li></ul>
+     * The incoterm information associated with the shipping service.<br><br><b>Supported values</b>:<ul><li><code>DDP</code></li><li><code>DDU</code></li></ul>
      */
     incoterm?: IncotermEnum;
     /**
@@ -1889,7 +1889,7 @@ export type ServiceInfoResponses = {
      */
     nameZh?: string;
     /**
-     * The unique identifier of the shipping service being retrieved.<br><br>This value can be input in the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage.packageinforequest.shippingserviceid">shippingServiceId</a> field when creating a package through the the <b>createPackage</b> method.
+     * The unique identifier of the shipping service being retrieved.<br><br>This value can be input in the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage.packageinforequest.shippingserviceid">shippingServiceId</a> field when creating a package through the <b>createPackage</b> method.
      */
     shippingServiceId: string;
 };
@@ -1907,7 +1907,7 @@ export type ShipToAddressRequestData = {
      */
     company?: string;
     /**
-     * The name of the contact person associated with the the ship-to address.
+     * The name of the contact person associated with the ship-to address.
      */
     contact?: string;
     /**
@@ -2063,7 +2063,7 @@ export type SkuRequest = {
      */
     skuNumber?: string;
     /**
-     * The Harmonized System code for custom declaration. This value declares the category of the item..
+     * The Harmonized System code for customs declaration. This value declares the category of the item.
      */
     tariffCode?: string;
     /**
@@ -2123,15 +2123,15 @@ export type GetActualCostsData = {
     path?: never;
     query?: {
         /**
-         * This query parameter specifies the tracking number(s) of the package(s) for which to retrieve the actual weight and cost. Tracking numbers are returned when creating packages through the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage">createPackage</a> method.<br><br>Up to 200 tracking numbers can be provided.<br><br><span class="tablenote"><b>Note:</b> This query parameter is required if <b>trans_begin_time</b> and <b>trans_end_time</b> is not provided.</span>
+         * This query parameter specifies the tracking number(s) of the package(s) for which to retrieve the actual weight and cost. Tracking numbers are returned when creating packages through the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage">createPackage</a> method.<br><br>Up to 200 tracking numbers can be provided.<br><br><span class="tablenote"><b>Note:</b> This query parameter is required if <b>trans_begin_time</b> and <b>trans_end_time</b> are not provided.</span>
          */
         tracking_numbers?: string;
         /**
-         * This query parameter specifies the start time of a transaction in UTC format.<br><br>If the the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters are used, the actual costs of all packages created within this date range are returned.<br><br><span class="tablenote"><b>Note:</b> This query parameter and <b>trans_end_time</b> are required if <b>tracking_numbers</b> is not provided.</span><br><b>Format</b>: <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>
+         * This query parameter specifies the start time of a transaction in UTC format.<br><br>If the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters are used, the actual costs of all packages created within this date range are returned.<br><br><span class="tablenote"><b>Note:</b> This query parameter and <b>trans_end_time</b> are required if <b>tracking_numbers</b> is not provided.</span><br><b>Format</b>: <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>
          */
         trans_begin_time?: string;
         /**
-         * This query parameter specifies ending time of a transaction in UTC format.<br><br>If the the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters are used, the actual costs of all packages created within this date range are returned.<br><br><span class="tablenote"><b>Note:</b> This query parameter and <b>trans_start_time</b> are required if <b>tracking_numbers</b> is not provided.</span><br><b>Format</b>: <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>
+         * This query parameter specifies the ending time of a transaction in UTC format.<br><br>If the <b>trans_begin_time</b> and <b>trans_end_time</b> query parameters are used, the actual costs of all packages created within this date range are returned.<br><br><span class="tablenote"><b>Note:</b> This query parameter and <b>trans_start_time</b> are required if <b>tracking_numbers</b> is not provided.</span><br><b>Format</b>: <code>YYYY-MM-DDTHH:MM:SS.SSSZ</code>
          */
         trans_end_time?: string;
     };
@@ -2709,7 +2709,7 @@ export type GetLabelsData = {
          */
         print_preference?: string;
         /**
-         * This query parameter specifies an array of tracking numbers of the packages for which to retrieve shipping labels.<br><br>Tracking numbers are returned when creating packages through the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage">createPackage</a> method.<br><br>Up to 200 tracking numbers can be provided. Multiple tracking numbers can be input as individual query parameters.For example,<br><br><code>tracking_numbers=E***********************N&tracking_numbers=E***********************Q</code>
+         * This query parameter specifies an array of tracking numbers of the packages for which to retrieve shipping labels.<br><br>Tracking numbers are returned when creating packages through the <a href="/develop/api/sell/edelivery_international_shipping_api#sell-edelivery_international_shipping_api-package-createpackage">createPackage</a> method.<br><br>Up to 200 tracking numbers can be provided. Multiple tracking numbers can be input as individual query parameters. For example,<br><br><code>tracking_numbers=E***********************N&tracking_numbers=E***********************Q</code>
          */
         tracking_numbers: string;
     };
